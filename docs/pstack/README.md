@@ -1,0 +1,48 @@
+# P-stack compatibility bundle
+
+The fork pins P-stack 0.15.46 and Cursor Team Kit 1.2.0 at upstream commit `792440e8a560a4a3f63748cdee70491ecd412982`. The bundle includes both plugins’ original MIT licenses, skills, scripts, references and assets. Cursor and Claude Code continue to use their marketplace installs. [Source lock](../../harness/pstack-source.json) · [Upstream revision](https://github.com/cursor/plugins/commit/792440e8a560a4a3f63748cdee70491ecd412982)
+
+## Install and use
+
+Run these commands from a full checkout of the fork with Node 22 or newer, Git and tar. Use a Git worktree path for project scope. Omit the path to use the current directory’s Git root. Use `--global` for the home directory or `--global /path/to/existing-directory` for a separate local directory.
+
+```sh
+node scripts/pstack-bundle.mjs install --project /path/to/worktree --dry-run
+node scripts/pstack-bundle.mjs install --project /path/to/worktree
+node scripts/pstack-bundle.mjs status --project /path/to/worktree
+```
+
+`status` reports the active `directory`, with `pstack/` and `cursor-team-kit/` inside it. For an explicit request to consult P-stack, give the assistant the absolute path to that release’s `pstack/skills/poteto-mode/SKILL.md` and state the scope of the task. Host-native entry points and tool mappings are tracked in [C1](https://github.com/dhs-shine/ai-assistant-platform/issues/105) and [C2](https://github.com/dhs-shine/ai-assistant-platform/issues/106). See the [compatibility matrix](compatibility.md) for the available client features and limits.
+
+The project installation is local and appears as an untracked `.pstack-bundle/` directory. Keep it out of commits. The installer changes no Git ignore settings or agent configuration. Each linked worktree has its own installation.
+
+## Update, roll back, and remove
+
+Run `install` from the checkout containing the new source lock. Installing the active revision twice leaves its state intact. An update retains the prior version, and `rollback` swaps the active and previous revisions. Use `--dry-run` with any of the commands that change an installation.
+
+```sh
+node scripts/pstack-bundle.mjs install --project /path/to/worktree
+node scripts/pstack-bundle.mjs rollback --project /path/to/worktree
+node scripts/pstack-bundle.mjs uninstall --project /path/to/worktree
+```
+
+A conflict, unexpected file, or modified payload blocks changes so it can be examined in place. If a process was interrupted and an empty `.pstack-bundle.lock` remains, confirm the writer has exited before removing that lock with `rmdir`. A leftover `.pstack-bundle-stage-*` directory is a temporary export or interrupted removal. Its contents can be inspected separately from the active installation.
+
+## Generate and verify
+
+Choose a fresh destination whose parent directory already exists. Export uses files from the pinned Git commit, verifies their Git blob hashes and executable bits, then seals the bundle. The same pin produces identical file contents and executable bits. `verify` checks the package’s recorded digest for local drift. Git provenance is checked at generation time.
+
+```sh
+node scripts/pstack-bundle.mjs check
+node scripts/pstack-bundle.mjs generate /path/to/new/bundle
+node scripts/pstack-bundle.mjs verify /path/to/new/bundle
+```
+
+## Sync from upstream
+
+1. Fetch the specific revision from [cursor/plugins](https://github.com/cursor/plugins) and inspect changes to `pstack/` and `cursor-team-kit/`, including license, plugin version, skills, references, executables and tool aliases.
+2. Bring those two trees into the fork while retaining the original commit in Git history. Update `harness/pstack-source.json` using the full upstream commit, the two tree IDs from `git rev-parse <commit>:<directory>`, and the two manifest versions. The bundle command checks that the committed fork trees match the lock. Extend the license check if upstream changes its license.
+3. Regenerate Claude Code with `node scripts/generate-pstack-harness-trees.mjs`. The generator owns `harness/pstack/`. Keep the fork’s compatibility docs and any host-specific overlays outside the upstream trees.
+4. Run `node scripts/pstack-bundle.mjs check`, `node --test scripts/pstack-bundle.test.mjs`, `node scripts/generate-pstack-harness-trees.mjs --check`, `node scripts/check-pstack-docs.mjs` and the existing plugin workflow. Compare two exports and exercise the install/update/rollback path before using a new pin.
+
+Relative paths between the two shipped directories are preserved. A reference to an external repository, an unbundled repository directory, or an upstream URL on `main` still depends on that external source. The portable release leaves Cursor-specific frontmatter and tools intact for the host adapter to interpret.

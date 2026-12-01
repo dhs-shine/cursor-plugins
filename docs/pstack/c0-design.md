@@ -55,5 +55,8 @@ Publishing into shared `.agents/skills` would expose the same files to multiple 
 
 ## Progress
 
-- Done — upstream and fork audit, baseline check, implementation boundaries.
-- Planned — source lock, portable generation, installation, compatibility evidence, and lifecycle tests.
+- Done — upstream audit, source lock, portable generation, installation, rollback, removal, and CI drift check.
+- Done — four bundle tests on Node 22 and 24. Existing plugin definitions, Claude generation and upstream P-stack docs passed. Real upstream upgrade and rollback passed.
+- Done — default upstream test suite on macOS using `TMPDIR=/private/tmp`, with 304 passed and 70 skipped by the upstream suite. With the host’s aliased `/var` temp directory, the same symlink test fails on both the original checkout and this branch.
+- Done — [client capability matrix and measurements](compatibility.md), including Codex backend policy, agy loader constraints, the standalone IDE binary, and a Kilo Vertex text response.
+- Next — C1 and C2 native adapters and interactive skill invocation. C3 owns long-running and cross-model tests.

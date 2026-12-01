@@ -2,6 +2,8 @@
 
 Official Cursor plugins for popular developer tools, frameworks, and SaaS products. Each plugin is a standalone directory at the repository root with its own `.cursor-plugin/plugin.json` manifest.
 
+The [P-stack compatibility bundle](docs/pstack/README.md) documents the fork’s pinned upstream source and local installation.
+
 ## Plugins
 
 | `name` | Plugin | Author | Category | `description` (from marketplace) |

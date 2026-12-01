@@ -34,4 +34,4 @@ If publication races, a complete existing entry remains intact. If the bundle is
 ## Progress
 
 - Done. Native agy discovery and explicit-only probe; native Kilo command discovery.
-- Planned. Implement project-local registration, verify the original workflow in each reachable client, and record any remaining UI or provider dependencies.
+- Done. Project-local registration and the CLI adapter checks are implemented. The [verification record](c2-verification.md) identifies the editor acceptance that remains open.

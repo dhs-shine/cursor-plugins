@@ -12,9 +12,25 @@ node scripts/pstack-bundle.mjs install --project /path/to/worktree
 node scripts/pstack-bundle.mjs status --project /path/to/worktree
 ```
 
-`status` reports the active `directory`, with `pstack/` and `cursor-team-kit/` inside it. For an explicit request to consult P-stack, give the assistant the absolute path to that release’s `pstack/skills/poteto-mode/SKILL.md` and state the scope of the task. Host-native entry points and tool mappings are tracked in [C1](https://github.com/dhs-shine/ai-assistant-platform/issues/105) and [C2](https://github.com/dhs-shine/ai-assistant-platform/issues/106). See the [compatibility matrix](compatibility.md) for the available client features and limits.
+`status` reports the active `directory`, with `pstack/` and `cursor-team-kit/` inside it. For an explicit request to consult P-stack, give the assistant the absolute path to that release’s `pstack/skills/poteto-mode/SKILL.md` and state the scope of the task. Codex has a [project-local entry point](#codex). Antigravity and Kilo integration is tracked in [C2](https://github.com/dhs-shine/ai-assistant-platform/issues/106). See the [compatibility matrix](compatibility.md) for the available client features and limits.
 
 The project installation is local and appears as an untracked `.pstack-bundle/` directory. Keep it out of commits. The installer changes no Git ignore settings or agent configuration. Each linked worktree has its own installation.
+
+## Codex
+
+Install the project bundle first. Then register the explicit-only skill from a fork checkout containing the adapter. Keep that checkout available while the skill is installed.
+
+```sh
+node scripts/pstack-bundle.mjs install --project /path/to/worktree
+node scripts/pstack-codex.mjs install /path/to/worktree
+cd /path/to/worktree
+codex '$poteto-mode Investigate the service startup in this checkout'
+codex exec '$poteto-mode Investigate the service startup in this checkout'
+```
+
+In the Codex VS Code composer, type `$poteto` and choose **Poteto mode** before adding the task. Existing sessions may need a new chat to see the installed skill. The adapter resolves the active project bundle when invoked. Use the same installation steps in each linked worktree where you need it.
+
+Remove the native entry with `node scripts/pstack-codex.mjs uninstall /path/to/worktree`. You can switch or remove the source bundle separately. The adapter refuses to replace an existing user skill. If you move the fork checkout, uninstall its entry first and reinstall from the new location. See [C1 verification](c1-verification.md) for the tested Codex builds and explicit invocation results.
 
 ## Update, roll back, and remove
 

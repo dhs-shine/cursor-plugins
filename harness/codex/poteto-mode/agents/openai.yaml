@@ -1,0 +1,6 @@
+interface:
+  display_name: "Poteto mode"
+  short_description: "Run the pinned P-stack playbook for a task"
+  default_prompt: "Use $poteto-mode to choose and run the original P-stack playbook for this task."
+policy:
+  allow_implicit_invocation: false

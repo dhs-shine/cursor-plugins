@@ -36,7 +36,7 @@ jobs:
       - name: Check pinned pstack portable bundle
         run: |
           node scripts/pstack-bundle.mjs check
-          node --test scripts/pstack-bundle.test.mjs
+          node --test scripts/pstack-bundle.test.mjs scripts/pstack-codex.test.mjs
 
       - name: Test pstack skill scripts
         run: node --disable-warning=ExperimentalWarning --test pstack/skills/*/scripts/test/*.test.ts

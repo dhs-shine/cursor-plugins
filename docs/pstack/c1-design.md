@@ -34,4 +34,4 @@ If state is missing or the active package fails C0 validation, resolution stops 
 ## Progress
 
 - Done. C0 contract and both Codex discovery paths inspected.
-- Planned. Implement the native wrapper and validate invocations, fallback and lifecycle. Record actual editor UI behavior separately from bundled backend behavior.
+- Done. The native wrapper, lifecycle, terminal and editor activation were exercised. See the [verification record](c1-verification.md) for the tested surfaces.

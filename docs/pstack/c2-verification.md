@@ -15,4 +15,5 @@ Measured on Apple Silicon macOS on 2026-12-01. The test worktrees contained a No
 
 ## Editor acceptance
 
-The signed standalone Antigravity IDE 2.8.0 opened the test workspace and its agent composer. The window stopped responding when entering the slash command, and reopening timed out. Standalone slash invocation and the Kilo VS Code extension's Vertex user flow are tracked in [#106](https://github.com/dhs-shine/ai-assistant-platform/issues/106). The CLI records do not establish editor behavior.
+- **Kilo VS Code extension 7.8.40.** The project slash picker listed `/poteto-mode`. The selected command ran on the fixture's Vertex-configured Gemini 3.1 Flash Lite, resolved the active bundle and read the original `investigation.md`. The tool trace showed the failing test and the exact mismatch, and the fixture stayed unchanged. A fresh session with the ordinary request ran the same test and diagnosed the same typo without opening P-stack.
+- **Standalone Antigravity IDE 2.8.0.** The signed build opened the test workspace. The first attempt froze the agent composer. After reopening, the slash picker returned **No matching results** for `/poteto` with the same workspace manifest that succeeded in agy. Standalone command registration and full editor acceptance remain tracked in [#106](https://github.com/dhs-shine/ai-assistant-platform/issues/106).

@@ -4,14 +4,14 @@
 
 [C2](https://github.com/dhs-shine/ai-assistant-platform/issues/106) is implemented in the clean `codex/pstack-c2` worktree, based on C1 merge `9a9b7afe`. The C0 bundle can verify and return an active project release, and C1 exposes only the Codex entry under `.codex/skills`. The fork still lacks project-local native entry points for the other two hosts.
 
-Temporary fixtures established two native integration paths. Antigravity CLI 1.5.18 read a skill from a project `.agents/skills.json` manifest pointing at a directory outside standard discovery. It expanded the explicit slash prompt and returned the fixture marker. The same natural-language request with the guard enabled returned a normal greeting. Kilo 7.8.40 reported a Markdown workflow as a command with the expected template under `.kilo/commands`. The standalone Antigravity IDE and Kilo extension need separate UI evidence.
+Temporary fixtures established two native integration paths. Antigravity CLI 1.5.18 read a skill from a project `.agents/skills.json` manifest pointing at a directory outside standard discovery. It expanded the explicit slash prompt and returned the fixture marker. The same natural-language request with the guard enabled returned a normal greeting. Kilo 7.8.40 reported a Markdown workflow as a command with the expected template under `.kilo/commands`. The Google Antigravity and Kilo extensions in VS Code require separate UI evidence.
 
 ## Client boundaries
 
 | Surface | Entry and scope |
 | --- | --- |
 | agy CLI | Use the native slash entry resolved via `.agents/skills.json`; the Antigravity `disable-model-invocation` guard applies. Verify print and interactive modes with installed builds. |
-| Antigravity IDE | Test the same project manifest through the standalone agent panel. Report its measured behavior separately. |
+| Google Antigravity extension in VS Code | Publish an explicit-only local skill to `.agent/skills/poteto-mode/SKILL.md`. Test the actual extension panel. |
 | Kilo | Register a native Markdown command at `.kilo/commands/poteto-mode.md`. Instructions are supplied when the command is invoked. The original upstream skills remain outside Kilo skill discovery. |
 | Codex, Cursor, Claude Code | The new entry files sit outside their skill search paths. Keep C1, the pinned upstream trees, and existing generation intact. |
 | Provider and execution | Preserve sign-in, ADC, Vertex location/model, user config, permissions and sandbox. Cursor model slugs, autonomous queues, and background recovery are tracked separately in C3. |
@@ -34,4 +34,18 @@ If publication races, a complete existing entry remains intact. If the bundle is
 ## Progress
 
 - Done. Native agy discovery and explicit-only probe; native Kilo command discovery.
-- Done. Project-local registration and the CLI adapter checks are implemented. The [verification record](c2-verification.md) identifies the editor acceptance that remains open.
+- Done. Project-local registration and the CLI adapter checks are implemented. See the [verification record](c2-verification.md) for the editor results.
+
+
+## VS Code extension follow-up
+
+The acceptance surface is the installed Google Antigravity VS Code extension. On 2026-12-01 the clean branch `codex/pstack-antigravity-vscode` starts at `a23ed7f`. Extension `google.google-antigravity@1.13.0` in VS Code 1.148.0 did not list the existing `.agents/skills.json` entry in its slash picker. In the same Git workspace, `.agent/skills/pstack-legacy-test/SKILL.md` and `.agents/skills/pstack-direct-test/SKILL.md` both showed up. Codex 0.169.0 and Kilo 7.8.40 discovered the `.agents` probe and omitted the `.agent` probe. Choose the isolated, measured `.agent/skills` path. Antigravity also documents the legacy `.agent/` folder alias. [Google customization discovery](https://antigravity.google/docs/customization-discovery)
+
+Add an `antigravity-vscode` selector to `scripts/pstack-client.mjs`. Use the existing atomic, collision-preserving file lifecycle. Generate one `SKILL.md` from `harness/antigravity/poteto-mode/SKILL.md`, substituting the shell-quoted status command resolved from the installer checkout. Keep the project's skill invocation guard. At invocation, the existing C0 status command validates the active release before the wrapper reads its router. Keep the agy manifest and the Kilo command available as existing installer selectors.
+
+Test missing, repeated, stale and edited installations, including a foreign existing file in the extension skill slot. During a project upgrade or rollback, the same entry must consult the new active release. If the fork checkout moves, uninstall the generated entry from the original location before installing from the new one. If the bundle is missing or changed, status must fail closed. Sibling projects and other extension catalogs should stay free of the entry.
+
+Validation covers the existing Node suites plus the actual Antigravity extension. The acceptance run must show the project slash item, complete a local task through the original playbook, and compare an ordinary request in a fresh chat. Record the observed paths and results before closing C2.
+
+- Done. Reproduced the manifest gap and measured native path isolation.
+- Done. The extension installer and its explicit and ordinary request checks are recorded in [C2 verification](c2-verification.md#editor-acceptance).

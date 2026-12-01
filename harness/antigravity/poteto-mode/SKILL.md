@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Use this skill only when the user explicitly invokes `/poteto-mode`. The user's request, the current host's execution mode and sandbox, and the workspace's instructions govern the task.
 
-1. From the user's Git working directory, call this command with the actual absolute directory containing this SKILL.md:
+1. Run the bundle status command from the user's Git working directory. If it contains an angle-bracket placeholder, substitute the absolute directory containing this SKILL.md.
    ```sh
    node "<absolute skill directory>/../../../scripts/pstack-bundle.mjs" status --project
    ```

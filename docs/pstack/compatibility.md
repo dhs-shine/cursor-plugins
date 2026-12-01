@@ -10,6 +10,8 @@ Measured 2026-12-01 on Apple Silicon, macOS 27.2.1. **Measured** describes a loc
 | Antigravity IDE | `com.google.antigravity-ide 2.8.0` | Signed Apple Silicon disk image mounted temporarily. The bundled CLI reported editor core 1.107.0, arm64, and exposed `--user-data-dir` and `--extensions-dir` in help. Installed Antigravity App 2.36.0 is a separate product. IDE UI invocation is reserved for C2. |
 | Kilo in VS Code 1.148.0 | `kilocode.kilo-code@7.8.40`; bundled CLI `7.8.40` | Extension inventory, bundled `debug skill --pure`, `run --help`, Vertex model catalog and live text response. Extension UI and its credential flow are reserved for C2. |
 
+The separate Google Antigravity VS Code extension is covered by the [C2 editor verification](c2-verification.md#editor-acceptance).
+
 ## Capability matrix
 
 | Capability | Codex CLI | Codex VS Code | agy CLI | Antigravity IDE | Kilo extension / bundled CLI |

@@ -12,7 +12,7 @@ node scripts/pstack-bundle.mjs install --project /path/to/worktree
 node scripts/pstack-bundle.mjs status --project /path/to/worktree
 ```
 
-`status` reports the active `directory`, with `pstack/` and `cursor-team-kit/` inside it. For an explicit request to consult P-stack, give the assistant the absolute path to that release’s `pstack/skills/poteto-mode/SKILL.md` and state the scope of the task. Codex has a [project-local entry point](#codex). Antigravity CLI and Kilo also have [project-local entry points](#antigravity-cli-and-kilo). See the [compatibility matrix](compatibility.md) for the available client features and limits.
+`status` reports the active `directory`, with `pstack/` and `cursor-team-kit/` inside it. For an explicit request to consult P-stack, give the assistant the absolute path to that release’s `pstack/skills/poteto-mode/SKILL.md` and state the scope of the task. Codex has a [project-local entry point](#codex). Antigravity and Kilo also have [project-local entry points](#antigravity-and-kilo). See the [compatibility matrix](compatibility.md) for the available client features and limits.
 
 The project installation is local and appears as an untracked `.pstack-bundle/` directory. Keep it out of commits. The installer changes no Git ignore settings or agent configuration. Each linked worktree has its own installation.
 
@@ -32,21 +32,22 @@ In the Codex VS Code composer, type `$poteto` and choose **Poteto mode** before 
 
 Remove the native entry with `node scripts/pstack-codex.mjs uninstall /path/to/worktree`. You can switch or remove the source bundle separately. The adapter refuses to replace an existing user skill. If you move the fork checkout, uninstall its entry first and reinstall from the new location. See [C1 verification](c1-verification.md) for the tested Codex builds and explicit invocation results.
 
-## Antigravity CLI and Kilo
+## Antigravity and Kilo
 
-From the fork checkout, install the verified bundle and the entry for the client you use. Both entries can be installed in the same worktree.
+From the fork checkout, install the verified bundle and register the entry for the client you use.
 
 ```sh
 node scripts/pstack-bundle.mjs install --project /path/to/worktree
 node scripts/pstack-client.mjs install antigravity /path/to/worktree
+node scripts/pstack-client.mjs install antigravity-vscode /path/to/worktree
 node scripts/pstack-client.mjs install kilo /path/to/worktree
 ```
 
-In the worktree, start `agy` or the Kilo terminal UI and enter `/poteto-mode` followed by the task. For a noninteractive Antigravity turn, use `agy --sandbox -p '/poteto-mode …'`. Use your regular permissions and approve the inspected local bundle status command if your host asks. The plain-language request does not select the entry. Kilo uses the current provider and model, including an existing Vertex setup. Its noninteractive `run --command poteto-mode` form can stop when a tool call needs review.
+In the worktree, select `/poteto-mode` in the Google Antigravity or Kilo VS Code panel, or in the corresponding terminal UI. Add the task after the selected command. Reload the VS Code window after adding or removing a skill if the extension still shows the previous catalog. For a noninteractive Antigravity turn, use `agy --sandbox -p '/poteto-mode …'`. Use your regular permissions and approve the inspected local bundle status command if your host asks. The plain-language request does not select the entry. Kilo uses the current provider and model, including an existing Vertex setup. Its noninteractive `run --command poteto-mode` form can stop when a tool call needs review.
 
-The installers create `.agents/skills.json` for Antigravity or `.kilo/commands/poteto-mode.md` for Kilo. Keep the fork checkout accessible while the entry is installed. The Antigravity installer preserves existing discovery manifests. Add an entry pointing to the absolute path of `harness/antigravity/poteto-mode` if you maintain your own manifest. The Kilo installer preserves commands already occupying that name.
+The installer creates `.agents/skills.json` for `agy`, `.agent/skills/poteto-mode/SKILL.md` for the Google Antigravity VS Code extension, or `.kilo/commands/poteto-mode.md` for Kilo. Keep the fork checkout accessible while the entry is installed. The `agy` installer preserves existing discovery manifests. Add an entry pointing to the absolute path of `harness/antigravity/poteto-mode` if you maintain your own manifest. The Kilo installer preserves commands already occupying that name.
 
-Use `node scripts/pstack-client.mjs uninstall antigravity /path/to/worktree` or the same command with `kilo` to remove the managed entry. See the [C2 design](c2-design.md) for the discovery paths and the [C2 verification record](c2-verification.md) for the tested clients.
+Use `node scripts/pstack-client.mjs uninstall antigravity /path/to/worktree` or substitute `antigravity-vscode` or `kilo` to remove the corresponding managed entry. See the [C2 design](c2-design.md) for the discovery paths and the [C2 verification record](c2-verification.md) for the tested clients.
 
 ## Update, roll back, and remove
 

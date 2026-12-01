@@ -34,7 +34,7 @@ If publication races, a complete existing entry remains intact. If the bundle is
 ## Progress
 
 - Done. Native agy discovery and explicit-only probe; native Kilo command discovery.
-- Done. Project-local registration and the CLI adapter checks are implemented. The [verification record](c2-verification.md) identifies the editor acceptance that remains open.
+- Done. Project-local registration and the CLI adapter checks are implemented. See the [verification record](c2-verification.md) for the editor results.
 
 
 ## VS Code extension follow-up
@@ -48,4 +48,4 @@ Test missing, repeated, stale and edited installations, including a foreign exis
 Validation covers the existing Node suites plus the actual Antigravity extension. The acceptance run must show the project slash item, complete a local task through the original playbook, and compare an ordinary request in a fresh chat. Record the observed paths and results before closing C2.
 
 - Done. Reproduced the manifest gap and measured native path isolation.
-- Planned. Implement the explicit extension installer and run end-to-end acceptance.
+- Done. The extension installer and its explicit and ordinary request checks are recorded in [C2 verification](c2-verification.md#editor-acceptance).

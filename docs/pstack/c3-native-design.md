@@ -28,4 +28,4 @@ Each fixture has local handoff only. Live GitHub queues, remote wake, background
 ## Progress
 
 - Done. Audited the pinned source playbooks and current host boundaries.
-- Planned. Run the native interruption, continuation, and review rehearsal.
+- Done. The [native rehearsal](c3-native-verification.md) verifies Codex interruption recovery, agy timeout recovery, Kilo checkpoint continuation and independent local review. C3 tracks the remaining runtime and GitHub cases.

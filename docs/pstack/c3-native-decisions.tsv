@@ -1,0 +1,11 @@
+ts	phase	decision	why	evidence	result
+2026-12-02T06:44:01Z	start	Recorded the native recovery and review rehearsal	The fixture needs a traceable base and a reproducible failure	c3-native-verification.md#fixture-and-local-verification	baseline exited 1
+2026-12-02T06:44:01Z	interrupt	Stopped the Codex process at the local hold command	A started command gives evidence of interruption	c3-native-verification.md#native-session-results	baseline failed and the active process stopped
+2026-12-02T06:44:01Z	resume	Continued Codex by the saved session ID	The original context marker checks continuity	c3-native-verification.md#native-session-results	same session and two passing tests
+2026-12-02T06:44:01Z	resume	Continued agy after its print deadline	The native result exposed a resumable conversation	c3-native-verification.md#native-session-results	same session and restored marker
+2026-12-02T06:44:01Z	resume	Continued Kilo on Vertex after a completed checkpoint	The returned session ID can be used directly	c3-native-verification.md#native-session-results	same session and restored marker
+2026-12-02T06:44:01Z	review	Ran an independent Gemini review on a detached commit	Evidence should refer to the exact candidate	c3-native-verification.md#independent-review	approved at the reviewed SHA with two passing tests
+2026-12-02T06:44:01Z	review	Expired the verdict after the candidate ref advanced	Identical tree contents still have a different HEAD	c3-native-verification.md#independent-review	stale verdict rejected
+2026-12-02T06:44:01Z	attention	Recorded the remaining native and GitHub queue cases	The rehearsal measured local processes and one fixture	c3-native-verification.md#attention	C3 acceptance remains open
+2026-12-02T06:46:44Z	audit	Flagged missing fields in the first shared audit input	The initial evidence summary omitted native provider and exact test totals	c3-native-verification.md#attention	requested supplemental receipts
+2026-12-02T06:46:44Z	audit	Checked test counts, Vertex provider and detached HEAD against native outputs	The log needs independent evidence for each recorded claim	c3-native-receipts.json	supplemental receipts recorded

@@ -49,6 +49,10 @@ The installer creates `.agents/skills.json` for `agy`, `.agent/skills/poteto-mod
 
 Use `node scripts/pstack-client.mjs uninstall antigravity /path/to/worktree` or substitute `antigravity-vscode` or `kilo` to remove the corresponding managed entry. See the [C2 design](c2-design.md) for the discovery paths and the [C2 verification record](c2-verification.md) for the tested clients.
 
+## Continue and review a run
+
+Use the [native recovery and independent review guide](c3-native-verification.md) to resume by session ID and tie review to the candidate commit. It includes the measured results for Codex, agy and Kilo Vertex.
+
 ## Update, roll back, and remove
 
 Run `install` from the checkout containing the new source lock. Installing the active revision twice leaves its state intact. An update retains the prior version, and `rollback` swaps the active and previous revisions. Use `--dry-run` with any of the commands that change an installation.

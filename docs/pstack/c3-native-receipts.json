@@ -1,0 +1,101 @@
+{
+  "codex": {
+    "baseline": 1,
+    "baselineInTurn": true,
+    "initialExit": 1,
+    "initialSignal": null,
+    "endedBy": "fixture-ready",
+    "interruptedMs": 9180,
+    "sameSession": true,
+    "resumeExit": 0,
+    "resumeMs": 22136,
+    "markerRestored": true,
+    "readPinnedPickup": true,
+    "postExit": 0,
+    "changed": "total.mjs",
+    "baselineTests": {
+      "tests": 2,
+      "pass": 1,
+      "fail": 1
+    },
+    "resumedTests": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    "modelProvider": "openai",
+    "model": "gpt-6.2-sol"
+  },
+  "agy": {
+    "firstExit": 3,
+    "firstMs": 7104,
+    "reportedReason": "print_timeout",
+    "firstStatus": "ERROR",
+    "sameSession": true,
+    "resumeExit": 0,
+    "resumeMs": 7842,
+    "markerRestored": true
+  },
+  "kilo": {
+    "firstExit": 0,
+    "firstMs": 7627,
+    "checkpointReady": true,
+    "sameSession": true,
+    "resumeExit": 0,
+    "resumeMs": 5688,
+    "markerRestored": true,
+    "modelProvider": "google-vertex",
+    "model": "gemini-3.1-flash-lite"
+  },
+  "kiloActive": {
+    "activeSignalSent": true,
+    "firstExit": null,
+    "firstSignal": "SIGINT",
+    "durationMs": 14389,
+    "completedBeforeExit": false,
+    "sessionIdObserved": true,
+    "sameSession": true,
+    "markerRestored": false,
+    "resumeExit": 1,
+    "resumeMs": 4347,
+    "providerStatus": 400,
+    "providerError": "missing_prompt_parts",
+    "providerRetryable": false,
+    "freshSessionFallback": {
+      "exit": 0,
+      "durationMs": 8143,
+      "freshSession": true,
+      "checkpointMarkerRead": true,
+      "nextActionRead": true
+    }
+  },
+  "review": {
+    "model": "gemini-4-hydrogen-low",
+    "base": "bb636c560c349f0f21c6fe5d45d20f14a863bf93",
+    "reviewedHead": "7800628fe03c157346e7ea1fda375cccf4a985ae",
+    "reviewExit": 0,
+    "durationMs": 13915,
+    "reportedStatus": "SUCCESS",
+    "ranHead": true,
+    "ranDiff": true,
+    "ranTests": true,
+    "approved": true,
+    "quotedHead": true,
+    "cleanBeforeAfter": true,
+    "denialCount": 0,
+    "detachedHead": true,
+    "testsAtReviewedHead": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0
+    }
+  },
+  "stale": {
+    "reviewedHead": "7800628fe03c157346e7ea1fda375cccf4a985ae",
+    "candidateAfterAdvance": "eb02b895b6f5c5aedec1c4b897ecc0623ece7161",
+    "sameTree": true,
+    "staleRejected": true,
+    "localOnly": true,
+    "mergeCount": 0
+  }
+}

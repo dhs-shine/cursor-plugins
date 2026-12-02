@@ -69,6 +69,43 @@
       "nextActionRead": true
     }
   },
+  "kiloCheckpointTask": {
+    "clientVersion": "7.8.40",
+    "modelProvider": "google-vertex",
+    "model": "gemini-3.1-flash-lite",
+    "base": "d966a475719167b59fcfa2fddd430983bc3d335b",
+    "baseline": { "exit": 1, "pass": 1, "fail": 1 },
+    "catalog": { "exit": 1, "error": "command_not_found" },
+    "interruption": {
+      "sessionIdObserved": true,
+      "stepStarted": true,
+      "stepFinished": false,
+      "signal": "SIGINT",
+      "wallSeconds": 9.54
+    },
+    "nativeResume": {
+      "sameSession": true,
+      "deadlineSeconds": 90,
+      "signal": "SIGKILL",
+      "wallSeconds": 90.04,
+      "trackedChanges": [],
+      "verdict": "timed_out"
+    },
+    "checkpointRecovery": {
+      "freshSession": true,
+      "checkpointAttachment": true,
+      "exit": 0,
+      "terminalExit": 0,
+      "wallSeconds": 11.89,
+      "reportedStepCostUsd": 0.009613,
+      "pass": 2,
+      "fail": 0,
+      "changed": ["total.mjs"],
+      "fixtureSha256": "bd319ac629fb11529ebd14d582fc8c641c4f68e61378d0e2bbd4643d86164091",
+      "independentTests": { "exit": 0, "pass": 2, "fail": 0 },
+      "gitRemotes": 0
+    }
+  },
   "review": {
     "model": "gemini-4-hydrogen-low",
     "base": "bb636c560c349f0f21c6fe5d45d20f14a863bf93",

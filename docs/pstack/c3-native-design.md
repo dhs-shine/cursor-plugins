@@ -47,4 +47,4 @@ The clean branch `codex/pstack-c3-kilo-checkpoint` starts at `d59802b3620418209d
 
 If interrupting the client races with a completed turn, record a completed-turn result. If the candidate HEAD has changed or another file is dirty, refuse to resume from the old checkpoint. If neither authorized session can perform the repair, record the tool error and any verified evidence. If a retry finds the desired fixture contents, run the tests on that state. Local process interruption, provider rejection and fixture task recovery each have an independent verdict. Host shutdown, unattended wake and the GitHub queue have separate acceptance cases.
 
-Status. Design recorded and native replay pending.
+Status. The native replay is recorded in the [Kilo checkpoint follow-up](c3-native-verification.md#kilo-checkpoint-follow-up). The temporary checkout’s command catalog omitted the wrapper, so the rehearsal named the pinned pickup workflow explicitly. Same-session recovery reached the controller deadline. A fresh session received the checkpoint as a native file attachment and ran the pending repair and tests.

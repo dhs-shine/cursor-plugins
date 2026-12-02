@@ -11,3 +11,7 @@ ts	phase	decision	why	evidence	result
 2026-12-02T06:46:44Z	audit	Checked test counts, Vertex provider and detached HEAD against native outputs	The log needs independent evidence for each recorded claim	c3-native-receipts.json	supplemental receipts recorded
 2026-12-02T06:50:50Z	interruption	Interrupted a Kilo turn after step_start	Separate active-turn probe on the existing Vertex profile	c3-native-receipts.json#kiloActive	same-session resume returned terminal HTTP 400
 2026-12-02T06:50:50Z	handoff	Opened a fresh Kilo session with the saved checkpoint	The interrupted native session could not continue	c3-native-receipts.json#kiloActive	fresh session returned the checkpoint marker and next action
+2026-12-02T22:40:40Z	checkpoint	Recorded the failing fixture and allowed repair	Recovery needs the expected HEAD and next verified action	c3-native-receipts.json#kiloCheckpointTask	baseline one pass and one fail
+2026-12-02T22:40:40Z	interrupt	Sent SIGINT after Kilo reported step_start	Observed in-flight client state having a saved session ID	c3-native-receipts.json#kiloCheckpointTask	client stopped before step_finish
+2026-12-02T22:40:40Z	resume	Stopped the same-session retry on deadline	Native session did not complete the pending action	c3-native-receipts.json#kiloCheckpointTask	90 s deadline and zero tracked changes
+2026-12-02T22:40:40Z	verify	Ran the checkpoint command in a fresh Kilo session and reran the tests independently	The durable checkpoint must recover work	c3-native-receipts.json#kiloCheckpointTask	two tests passed and one tracked file changed

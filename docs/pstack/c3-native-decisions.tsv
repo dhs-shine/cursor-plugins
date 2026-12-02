@@ -9,3 +9,5 @@ ts	phase	decision	why	evidence	result
 2026-12-02T06:44:01Z	attention	Recorded the remaining native and GitHub queue cases	The rehearsal measured local processes and one fixture	c3-native-verification.md#attention	C3 acceptance remains open
 2026-12-02T06:46:44Z	audit	Flagged missing fields in the first shared audit input	The initial evidence summary omitted native provider and exact test totals	c3-native-verification.md#attention	requested supplemental receipts
 2026-12-02T06:46:44Z	audit	Checked test counts, Vertex provider and detached HEAD against native outputs	The log needs independent evidence for each recorded claim	c3-native-receipts.json	supplemental receipts recorded
+2026-12-02T06:50:50Z	interruption	Interrupted a Kilo turn after step_start	Separate active-turn probe on the existing Vertex profile	c3-native-receipts.json#kiloActive	same-session resume returned terminal HTTP 400
+2026-12-02T06:50:50Z	handoff	Opened a fresh Kilo session with the saved checkpoint	The interrupted native session could not continue	c3-native-receipts.json#kiloActive	fresh session returned the checkpoint marker and next action

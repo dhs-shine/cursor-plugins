@@ -28,4 +28,4 @@ Each fixture has local handoff only. Live GitHub queues, remote wake, background
 ## Progress
 
 - Done. Audited the pinned source playbooks and current host boundaries.
-- Done. The [native rehearsal](c3-native-verification.md) verifies Codex interruption recovery, agy timeout recovery, Kilo checkpoint continuation and independent local review. C3 tracks the remaining runtime and GitHub cases.
+- Done. The [native rehearsal](c3-native-verification.md) verifies Codex interruption recovery, agy timeout recovery, Kilo checkpoint continuation and independent local review. The Kilo probe also records a terminal provider error when resuming an interrupted turn and the result of opening a fresh session with the saved checkpoint. C3 tracks the remaining runtime and GitHub cases.

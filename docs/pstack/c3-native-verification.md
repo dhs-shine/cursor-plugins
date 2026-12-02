@@ -13,7 +13,7 @@ Use these steps for an explicitly requested P-stack run. Keep the native client 
 | --- | --- |
 | Codex | Start a saved `codex exec --json` session and take `thread_id` from `thread.started`. Resume with `codex exec resume --json "$pstack_session_id" "$pstack_resume_prompt"` in the same worktree. |
 | Antigravity CLI | Use `agy --sandbox --print-timeout <duration> --output-format stream-json -p <prompt>` with the approved mode. Capture `conversation_id` from the stream and continue using `agy --resume <id>` with the same mode and permissions. |
-| Kilo | In an existing provider profile, take `sessionID` from a `kilo run --format json` event. Use `kilo run --session "$pstack_session_id" --format json "$pstack_resume_prompt"` with the same model and worktree. The recorded test resumed a completed checkpoint. |
+| Kilo | In an existing provider profile, take `sessionID` from a `kilo run --format json` event. Use `kilo run --session "$pstack_session_id" --format json "$pstack_resume_prompt"` with the same model and worktree. If the interrupted turn returns a terminal provider error, open a fresh session in the same worktree and supply the saved checkpoint. |
 
 Authorize the scope of any Git writes separately from continuing a local task. For Autopilot Stack, the verified handoff is the stopping point. Keep the native session and decision log private unless an authorized reviewer needs sanitized evidence.
 
@@ -30,6 +30,9 @@ For the process interruption, a second fixture command wrote a local readiness f
 | Codex CLI 0.169.0 with GPT-6.2 Sol | Baseline exited 1. The first turn recorded that failure and was interrupted at the hold command after 9.18 s. The client exited 1. | Explicit same ID, exit 0 in 22.14 s. The agent recovered the prior marker, read Session pickup and did not rerun the hold command. Only `total.mjs` changed and both tests passed. |
 | Antigravity CLI 1.5.21 | A 3 s print limit returned `print_timeout` and exit 3 after 7.10 s of wall time, including startup. | Explicit same ID, exit 0 in 7.84 s, with the original marker restored. |
 | Kilo CLI 7.8.40 with Vertex Gemini 3.1 Flash Lite | Saved checkpoint completed and returned a session ID in 7.63 s. | Explicit same ID, exit 0 in 5.69 s, with the original marker restored. |
+| Kilo CLI 7.8.40 with Vertex Gemini 3.1 Flash Lite | A separate text-only turn emitted its session ID and `step_start`. The controller sent SIGINT at 14.39 s, before `step_finish`. | Explicit same ID, exit 1 in 4.35 s. Vertex returned a terminal HTTP 400 indicating missing prompt parts. The marker could not be restored. |
+
+A fresh Kilo session on the same profile received a saved checkpoint containing a handoff marker and next action. It echoed both and exited 0 in 8.14 s. This follow-up checked that Kilo can read the checkpoint after the failed resume. The fixture did not ask Kilo to run the recorded next action.
 
 ## Independent review
 
@@ -52,7 +55,7 @@ A fresh agy session used Gemini 4 Hydrogen Low in plan mode with the native term
 
 Reviewed by Gemini 4 Hydrogen Low.
 
-- Active interruption in Kilo, unattended wake, host loss and provider rate limiting need separate runtime checks.
+- Kilo active-turn resume remains open after the HTTP 400. Unattended wake, host loss and provider rate limiting also need runtime checks.
 - The two authorized GitHub issue handoffs and the full no-merge queue test remain open under [C3](https://github.com/dhs-shine/ai-assistant-platform/issues/107).
 
-The independent audit flagged missing test totals, provider identity and the detached-state check in the first evidence summary. The [sanitized receipts](c3-native-receipts.json) include those fields from the test reports, native session export and Git. A fresh audit found evidence for every positive claim in the [decision log](c3-native-decisions.tsv), which was appended with the pinned upstream helper. Its timestamps record when the decisions were logged. The runtime durations above come from the individual test invocations.
+The independent audit flagged missing test totals, provider identity and the detached-state check in the first evidence summary. The [sanitized receipts](c3-native-receipts.json) include those fields from the test reports, native session export and Git. A fresh audit found evidence for the initial rehearsal claims. The [decision log](c3-native-decisions.tsv) also records the later Kilo probes using their own receipts. The log was appended with the pinned upstream helper. Its timestamps record when the decisions were logged. The runtime durations above come from the individual test invocations.

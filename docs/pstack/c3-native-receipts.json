@@ -47,6 +47,28 @@
     "modelProvider": "google-vertex",
     "model": "gemini-3.1-flash-lite"
   },
+  "kiloActive": {
+    "activeSignalSent": true,
+    "firstExit": null,
+    "firstSignal": "SIGINT",
+    "durationMs": 14389,
+    "completedBeforeExit": false,
+    "sessionIdObserved": true,
+    "sameSession": true,
+    "markerRestored": false,
+    "resumeExit": 1,
+    "resumeMs": 4347,
+    "providerStatus": 400,
+    "providerError": "missing_prompt_parts",
+    "providerRetryable": false,
+    "freshSessionFallback": {
+      "exit": 0,
+      "durationMs": 8143,
+      "freshSession": true,
+      "checkpointMarkerRead": true,
+      "nextActionRead": true
+    }
+  },
   "review": {
     "model": "gemini-4-hydrogen-low",
     "base": "bb636c560c349f0f21c6fe5d45d20f14a863bf93",

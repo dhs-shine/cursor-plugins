@@ -16,14 +16,15 @@ Use the installed Codex CLI 0.169.0 and a disposable Responses endpoint on IPv4 
 | --- | --- | --- |
 | Control | Sends a complete text turn as SSE | A single HTTP request, the completion marker and native exit 0 establish the positive control. |
 | HTTP retry control | Sends HTTP 503 once, then completes on the next request | Verify that the configured client can retry a failed HTTP request. |
-| Transient rate limit | Sends HTTP 429 with `Retry-After: 1` once, then can complete on the next request | Observe the status sequence, native exit and whether the completion marker appears. |
-| Persistent rate limit | Always sends HTTP 429 | Observe the number of requests, terminal result, and whether the client proceeded to a successful turn. |
+| Rate limit without advice | Sends HTTP 429 without `Retry-After`, then can complete on the next request | Observe the status sequence, native exit and whether the completion marker appears. |
+| Transient rate limit with advice | Sends HTTP 429 with `Retry-After: 1` once, then completes on the next request | Observe a delayed retry and a completed turn. |
+| Persistent rate limit with advice | Always sends HTTP 429 with `Retry-After: 1` | Observe the delayed retry, native failure and absence of a successful turn once the retry budget ends. |
 | Stalled stream | First response starts SSE and leaves the connection open without more events, second sends a complete turn | Observe the retry interval and recovered completion while the fixture supplies no further events on the first connection. |
 | Persistent stall | Every response starts SSE and stays open | Observe the retry count, native terminal result and lack of a successful turn. |
 
 Record HTTP attempt counts and timing separately from native JSON turn events. A second request alone does not prove recovery. Require a text marker and a completed native turn. A timeout imposed by the fixture controller is a blocked observation requiring investigation. If the control fails, fix the probe before interpreting any fault result.
 
-The first complete run sent one inference request in each 429 case and ended the turn on that response. The 0.169.0 provider builder disables HTTP 429 retries. The transport applies that status filter independently of the configured retry count. Add the 503 positive control and the temporary 429 with `Retry-After` to distinguish status classification from a disabled retry path. See the [provider builder](https://github.com/openai/codex/blob/rust-v0.169.0/codex-rs/model-provider-info/src/lib.rs) and [HTTP retry predicate](https://github.com/openai/codex/blob/rust-v0.169.0/codex-rs/codex-client/src/retry.rs).
+The first complete run sent one inference request in each 429 case and ended the turn on that response. The 0.169.0 provider builder disables HTTP transport retries for 429 and permits them for 5xx. With `Retry-After: 1`, the later probe saw a second request and successful completion after roughly one second. The Responses error mapper retains server advice. The turn's error policy can use that advice to retry within the stream budget. The persistent advised case checks the bound. See the [provider builder](https://github.com/openai/codex/blob/rust-v0.169.0/codex-rs/model-provider-info/src/lib.rs), [error mapper](https://github.com/openai/codex/blob/rust-v0.169.0/codex-rs/codex-api/src/api_bridge.rs), [error policy](https://raw.githubusercontent.com/openai/codex/rust-v0.169.0/codex-rs/protocol/src/error.rs) and [stream retry controller](https://raw.githubusercontent.com/openai/codex/rust-v0.169.0/codex-rs/core/src/responses_retry.rs).
 
 ## Implementation and validation
 

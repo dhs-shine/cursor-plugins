@@ -1,0 +1,37 @@
+# C3 provider failure and stall rehearsal
+
+Status **Verified against a loopback provider**. [Verification record](c3-recovery-verification.md). Tracking [C3 #107](https://github.com/dhs-shine/ai-assistant-platform/issues/107).
+
+## Current state and scope
+
+The clean `codex/pstack-c3-recovery` worktree starts at cursor-plugins main `959d3f921f83208e3b02edc59cf43617b5992e3e` (PR #6). The [native rehearsal](c3-native-verification.md) covers an interrupted Codex command, an agy deadline, and Kilo checkpoint recovery. The [handoff rehearsal](c3-handoff-verification.md) covers ordered local work. Neither pins how a native client reacts when a provider responds with HTTP 429 or sends SSE headers and then stalls.
+
+The pinned [Autonomous run playbook](../../pstack/skills/poteto-mode/playbooks/autonomous-run.md) requires a checkable exit condition and a checkpoint for each iteration. [Session pickup](../../pstack/skills/poteto-mode/playbooks/session-pickup.md) resumes from the last verified point. The existing `pstack/skills/poteto-mode/scripts/watch-pr/policy.ts` retry is for GitHub check queries. Its status is insufficient evidence about model-provider requests. The installed Codex CLI exposes a custom Responses provider with retry and idle settings. See the [Codex configuration reference](https://developers.openai.com/codex/config-reference/). The experiment measures the running binary. No provider-side fault has been identified in a live account.
+
+## Test surface and contract
+
+Use the installed Codex CLI 0.169.0 and a disposable Responses endpoint on IPv4 loopback. There is no live model or provider call in this rehearsal. Run `codex exec --ignore-user-config --ephemeral --skip-git-repo-check --sandbox read-only --json` with a fixture-specific model and provider, one HTTP retry, one stream retry and a short idle limit. The fixture supplies no provider credential. Fail the run if the endpoint receives an authorization header. Keep the native provider selection command-scoped and use a temporary working directory. Measure inference attempts on `POST /v1/responses`. The first control completed the turn but also issued `GET /v1/models`. Return HTTP 404 for that catalog path as in the successful control and count catalog requests separately from inference.
+
+| Case | Provider behavior | Evidence |
+| --- | --- | --- |
+| Control | Sends a complete text turn as SSE | A single HTTP request, the completion marker and native exit 0 establish the positive control. |
+| HTTP retry control | Sends HTTP 503 once, then completes on the next request | Verify that the configured client can retry a failed HTTP request. |
+| Rate limit without advice | Sends HTTP 429 without `Retry-After`, then can complete on the next request | Observe the status sequence, native exit and whether the completion marker appears. |
+| Transient rate limit with advice | Sends HTTP 429 with `Retry-After: 1` once, then completes on the next request | Observe a delayed retry and a completed turn. |
+| Persistent rate limit with advice | Always sends HTTP 429 with `Retry-After: 1` | Observe the delayed retry, native failure and absence of a successful turn once the retry budget ends. |
+| Stalled stream | First response starts SSE and leaves the connection open without more events, second sends a complete turn | Observe the retry interval and recovered completion while the fixture supplies no further events on the first connection. |
+| Persistent stall | Every response starts SSE and stays open | Observe the retry count, native terminal result and lack of a successful turn. |
+
+Record HTTP attempt counts and timing separately from native JSON turn events. A second request alone does not prove recovery. Require a text marker and a completed native turn. A timeout imposed by the fixture controller is a blocked observation requiring investigation. If the control fails, fix the probe before interpreting any fault result.
+
+The first complete run sent one inference request in each 429 case and ended the turn on that response. The 0.169.0 provider builder disables HTTP transport retries for 429 and permits them for 5xx. With `Retry-After: 1`, the later probe saw a second request and successful completion after roughly one second. The Responses error mapper retains server advice. The turn's error policy can use that advice to retry within the stream budget. The persistent advised case checks the bound. See the [provider builder](https://github.com/openai/codex/blob/rust-v0.169.0/codex-rs/model-provider-info/src/lib.rs), [error mapper](https://github.com/openai/codex/blob/rust-v0.169.0/codex-rs/codex-api/src/api_bridge.rs), [error policy](https://raw.githubusercontent.com/openai/codex/rust-v0.169.0/codex-rs/protocol/src/error.rs) and [stream retry controller](https://raw.githubusercontent.com/openai/codex/rust-v0.169.0/codex-rs/core/src/responses_retry.rs).
+
+## Implementation and validation
+
+1. Put the explicitly invoked probe at `scripts/pstack-recovery-probe.mjs`, using Node's built-in HTTP and process APIs. Use an ephemeral port and finite fixture process deadline. Close the server and every stalled socket at the end of each case. Emit request status, duration, exit and terminal event evidence. Keep raw response bodies, headers, prompts and session IDs out of the receipt.
+2. Run `node scripts/pstack-recovery-probe.mjs` with the measured client. Repeat it to check that the sequence and outcome are stable across runs. Test the receipt claims against the observations. Record any unsupported case as inconclusive. Use the pinned `pstack/skills/show-me-your-work/scripts/log.sh` for the decision log. Add a link to the evidence from `docs/pstack/README.md`.
+3. Run `node --check scripts/pstack-recovery-probe.mjs`, the P-stack bundle and documentation checks, the generated harness and plugin checks, and the eight existing bundle/adapter tests. Verify the PR's latest head and CI before merging this repository's documentation and probe changes.
+
+## Failure modes and boundaries
+
+Each case starts a fresh ephemeral CLI process and reuses no sessions. One local fixture process owns the listener and the CLI process. A fixture failure ends at the deadline and shuts down open sockets. A capped provider failure cannot be marked complete or start the next queued task. Preserve the last verified checkpoint and exit predicate before any later resume. A genuinely rate-limited service may use different errors or retry instructions. The local observations establish behavior only for the measured client, settings and response shapes. Actual provider throttling, host loss and the live GitHub queue are separate acceptance cases. No shared settings, automated runner, scheduled job or migration is needed.

@@ -55,6 +55,8 @@ Use the [native recovery and independent review guide](c3-native-verification.md
 
 See the [C3 sequential handoff verification](c3-handoff-verification.md) for the two-issue local replay, the detached reviews and the no-merge checks.
 
+See the [C3 provider failure rehearsal](c3-recovery-verification.md) for measured Codex behavior on HTTP 429, retryable HTTP errors and stalled streams.
+
 ## Update, roll back, and remove
 
 Run `install` from the checkout containing the new source lock. Installing the active revision twice leaves its state intact. An update retains the prior version, and `rollback` swaps the active and previous revisions. Use `--dry-run` with any of the commands that change an installation.

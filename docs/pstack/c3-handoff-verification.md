@@ -34,4 +34,4 @@ Keep raw native events and local bundle files in a private scratch directory. Th
 
 Reviewed by Gemini 4 Hydrogen Low. The first audit requested direct evidence for the CRLF recovery. The receipts now include the original terminal line endings and the recovered totals.
 
-New operator-designated issue work on GitHub, remote CI at each candidate head, recovery after host loss, and observed handling of provider HTTP 429 remain open. The earlier [native rehearsal](c3-native-verification.md#native-session-results) also records the active Kilo interruption that returned HTTP 400.
+New operator-designated issue work on GitHub, remote CI at each candidate head, recovery after host loss, and throttling against a live provider remain open. The [provider failure rehearsal](c3-recovery-verification.md) records native Codex behavior under local faults. The earlier [native rehearsal](c3-native-verification.md#native-session-results) records the active Kilo interruption that returned HTTP 400.

@@ -1,0 +1,8 @@
+ts	phase	decision	why	evidence	result
+2026-12-02T09:24:17Z	control	Established a successful native CLI baseline	The fixture counts catalog traffic separately from Responses attempts	c3-recovery-receipts.json	one HTTP 200 and a completed turn
+2026-12-02T09:24:17Z	retry	Checked native 503 request retry	A retryable status controls for disabled request retries	c3-recovery-receipts.json	HTTP 503 then HTTP 200 and a completed turn
+2026-12-02T09:24:17Z	pivot	Separated 429 errors by server retry advice	No-advice 429 ended immediately while the advised version recovered	c3-recovery-receipts.json	recorded the two native retry layers
+2026-12-02T09:24:17Z	retry	Continued when a delayed retry returned HTTP 200	Temporary 429 carried Retry-After	c3-recovery-receipts.json	one delayed retry and a completed turn
+2026-12-02T09:24:17Z	blocked	Stopped after the advised 429 persisted	The configured stream retry budget was consumed	c3-recovery-receipts.json	two HTTP 429 responses and no completion
+2026-12-02T09:24:17Z	timeout	Verified both temporary and persistent stalls	The fixture starts SSE then sends no more events	c3-recovery-receipts.json	temporary stall recovered and persistent one timed out
+2026-12-02T09:24:17Z	checkpoint	Kept the live provider gate open	The native executable used synthetic errors on a loopback provider	c3-recovery-verification.md#attention	C3 acceptance remains open

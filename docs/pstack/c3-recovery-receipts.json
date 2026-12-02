@@ -1,0 +1,251 @@
+{
+  "dateKst": "2026-12-02",
+  "client": "codex-cli 0.169.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v24.19.0",
+  "requestRetries": 1,
+  "streamRetries": 1,
+  "idleMs": 700,
+  "deadlineMs": 15000,
+  "runs": [
+    [
+      {
+        "name": "control",
+        "statuses": [
+          200
+        ],
+        "retryAfterSeconds": null,
+        "retryDelayMs": null,
+        "exit": 0,
+        "durationMs": 1616,
+        "failure": null,
+        "turnCompleted": true,
+        "markerObserved": true,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      },
+      {
+        "name": "transient-503",
+        "statuses": [
+          503,
+          200
+        ],
+        "retryAfterSeconds": null,
+        "retryDelayMs": 195,
+        "exit": 0,
+        "durationMs": 1335,
+        "failure": null,
+        "turnCompleted": true,
+        "markerObserved": true,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      },
+      {
+        "name": "429-without-advice",
+        "statuses": [
+          429
+        ],
+        "retryAfterSeconds": null,
+        "retryDelayMs": null,
+        "exit": 1,
+        "durationMs": 849,
+        "failure": "http-429",
+        "turnCompleted": false,
+        "markerObserved": false,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      },
+      {
+        "name": "transient-429-with-advice",
+        "statuses": [
+          429,
+          200
+        ],
+        "retryAfterSeconds": 1,
+        "retryDelayMs": 1008,
+        "exit": 0,
+        "durationMs": 2136,
+        "failure": null,
+        "turnCompleted": true,
+        "markerObserved": true,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      },
+      {
+        "name": "persistent-429-with-advice",
+        "statuses": [
+          429,
+          429
+        ],
+        "retryAfterSeconds": 1,
+        "retryDelayMs": 1007,
+        "exit": 1,
+        "durationMs": 1802,
+        "failure": "http-429",
+        "turnCompleted": false,
+        "markerObserved": false,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      },
+      {
+        "name": "transient-stall",
+        "statuses": [
+          200,
+          200
+        ],
+        "retryAfterSeconds": null,
+        "retryDelayMs": 913,
+        "exit": 0,
+        "durationMs": 1937,
+        "failure": null,
+        "turnCompleted": true,
+        "markerObserved": true,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      },
+      {
+        "name": "persistent-stall",
+        "statuses": [
+          200,
+          200
+        ],
+        "retryAfterSeconds": null,
+        "retryDelayMs": 905,
+        "exit": 1,
+        "durationMs": 2361,
+        "failure": "stream-timeout",
+        "turnCompleted": false,
+        "markerObserved": false,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      }
+    ],
+    [
+      {
+        "name": "control",
+        "statuses": [
+          200
+        ],
+        "retryAfterSeconds": null,
+        "retryDelayMs": null,
+        "exit": 0,
+        "durationMs": 1157,
+        "failure": null,
+        "turnCompleted": true,
+        "markerObserved": true,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      },
+      {
+        "name": "transient-503",
+        "statuses": [
+          503,
+          200
+        ],
+        "retryAfterSeconds": null,
+        "retryDelayMs": 184,
+        "exit": 0,
+        "durationMs": 1279,
+        "failure": null,
+        "turnCompleted": true,
+        "markerObserved": true,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      },
+      {
+        "name": "429-without-advice",
+        "statuses": [
+          429
+        ],
+        "retryAfterSeconds": null,
+        "retryDelayMs": null,
+        "exit": 1,
+        "durationMs": 775,
+        "failure": "http-429",
+        "turnCompleted": false,
+        "markerObserved": false,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      },
+      {
+        "name": "transient-429-with-advice",
+        "statuses": [
+          429,
+          200
+        ],
+        "retryAfterSeconds": 1,
+        "retryDelayMs": 1005,
+        "exit": 0,
+        "durationMs": 2206,
+        "failure": null,
+        "turnCompleted": true,
+        "markerObserved": true,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      },
+      {
+        "name": "persistent-429-with-advice",
+        "statuses": [
+          429,
+          429
+        ],
+        "retryAfterSeconds": 1,
+        "retryDelayMs": 1004,
+        "exit": 1,
+        "durationMs": 1732,
+        "failure": "http-429",
+        "turnCompleted": false,
+        "markerObserved": false,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      },
+      {
+        "name": "transient-stall",
+        "statuses": [
+          200,
+          200
+        ],
+        "retryAfterSeconds": null,
+        "retryDelayMs": 895,
+        "exit": 0,
+        "durationMs": 2219,
+        "failure": null,
+        "turnCompleted": true,
+        "markerObserved": true,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      },
+      {
+        "name": "persistent-stall",
+        "statuses": [
+          200,
+          200
+        ],
+        "retryAfterSeconds": null,
+        "retryDelayMs": 903,
+        "exit": 1,
+        "durationMs": 2492,
+        "failure": "stream-timeout",
+        "turnCompleted": false,
+        "markerObserved": false,
+        "catalogRequests": 2,
+        "authorizationHeaderObserved": false,
+        "deadlineReached": false
+      }
+    ]
+  ]
+}

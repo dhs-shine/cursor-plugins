@@ -1,6 +1,6 @@
 # C3 provider failure and stall rehearsal
 
-Status **Planned**. Tracking [C3 #107](https://github.com/dhs-shine/ai-assistant-platform/issues/107).
+Status **Verified against a loopback provider**. [Verification record](c3-recovery-verification.md). Tracking [C3 #107](https://github.com/dhs-shine/ai-assistant-platform/issues/107).
 
 ## Current state and scope
 

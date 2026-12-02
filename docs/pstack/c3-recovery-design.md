@@ -15,12 +15,15 @@ Use the installed Codex CLI 0.169.0 and a disposable Responses endpoint on IPv4 
 | Case | Provider behavior | Evidence |
 | --- | --- | --- |
 | Control | Sends a complete text turn as SSE | A single HTTP request, the completion marker and native exit 0 establish the positive control. |
-| Transient rate limit | Sends HTTP 429 once, then completes on the next request | Observe the status sequence, native exit and actual completion marker. |
+| HTTP retry control | Sends HTTP 503 once, then completes on the next request | Verify that the configured client can retry a failed HTTP request. |
+| Transient rate limit | Sends HTTP 429 with `Retry-After: 1` once, then can complete on the next request | Observe the status sequence, native exit and whether the completion marker appears. |
 | Persistent rate limit | Always sends HTTP 429 | Observe the number of requests, terminal result, and whether the client proceeded to a successful turn. |
 | Stalled stream | First response starts SSE and leaves the connection open without more events, second sends a complete turn | Observe the retry interval and recovered completion while the fixture supplies no further events on the first connection. |
 | Persistent stall | Every response starts SSE and stays open | Observe the retry count, native terminal result and lack of a successful turn. |
 
 Record HTTP attempt counts and timing separately from native JSON turn events. A second request alone does not prove recovery. Require a text marker and a completed native turn. A timeout imposed by the fixture controller is a blocked observation requiring investigation. If the control fails, fix the probe before interpreting any fault result.
+
+The first complete run sent one inference request in each 429 case and ended the turn on that response. The 0.169.0 provider builder disables HTTP 429 retries. The transport applies that status filter independently of the configured retry count. Add the 503 positive control and the temporary 429 with `Retry-After` to distinguish status classification from a disabled retry path. See the [provider builder](https://github.com/openai/codex/blob/rust-v0.169.0/codex-rs/model-provider-info/src/lib.rs) and [HTTP retry predicate](https://github.com/openai/codex/blob/rust-v0.169.0/codex-rs/codex-client/src/retry.rs).
 
 ## Implementation and validation
 

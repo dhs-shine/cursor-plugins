@@ -34,6 +34,24 @@ For the process interruption, a second fixture command wrote a local readiness f
 
 A fresh Kilo session on the same profile received a saved checkpoint containing a handoff marker and next action. It echoed both and exited 0 in 8.14 s. This follow-up checked that Kilo can read the checkpoint after the failed resume. The fixture did not ask Kilo to run the recorded next action.
 
+## Kilo checkpoint follow-up
+
+On 2026-12-03 KST, Kilo CLI 7.8.40 with Vertex Gemini 3.1 Flash Lite ran a new disposable fixture at `d966a475719167b59fcfa2fddd430983bc3d335b`. The baseline test run exited 1 with one pass and one failure. A private checkpoint held the base SHA, the known failure, the one-file scope and the pending command. Kilo's noninteractive command catalog in this scratch checkout omitted the installed `poteto-mode` entry, so the probe supplied the pinned Session pickup path explicitly and kept the existing model and permissions.
+
+The controller recorded a native session ID and `step_start`, then sent SIGINT to the owned process group. The client exited by signal after 9.54 s with no `step_finish`. The same native session ID produced a response stream after restart, but its commands only inspected directories. It made no tracked changes, and the controller stopped it at the 90 s deadline. This attempt did not return the HTTP 400 from the earlier probe.
+
+After checking the saved HEAD and clean worktree, a fresh Kilo session received the checkpoint with `--file`. Its single command verified the recorded HEAD, ran `node repair-fixture.mjs`, and reran `node --test --test-reporter=tap total.test.mjs`. The native tool exited 0 with two passes and zero failures. The session finished in 11.89 s. An independent shell rerun matched the counts and confirmed `total.mjs` was the only changed tracked file. The disposable repository had no remote.
+
+For an explicit checkpoint recovery in Kilo, use the saved checkpoint and the exact worktree path when starting a fresh session. Use the same provider and current permissions. Ask the session to open the pinned pickup workflow and run only the recorded pending command. Verify the expected Git HEAD before allowing changes.
+
+```sh
+cd "$pstack_worktree" &&
+  test "$(git rev-parse HEAD)" = "$pstack_checkpoint_head" &&
+  kilo run --format json --model "$pstack_model" --file "$pstack_checkpoint" -- "$pstack_resume_prompt"
+```
+
+The [receipts](c3-native-receipts.json) and [decision log](c3-native-decisions.tsv) record the fixture results. Active-turn native continuity and checkpoint-based task completion have different outcomes.
+
 ## Independent review
 
 Use a fresh native review conversation with its own worktree and a read-only task. Give it the exact base and candidate commit, the expected behavior and the test command. Ask it to confirm HEAD, inspect the diff and rerun the actual test. Verify the detached worktree is clean after review.
@@ -55,7 +73,7 @@ A fresh agy session used Gemini 4 Hydrogen Low in plan mode with the native term
 
 Reviewed by Gemini 4 Hydrogen Low.
 
-- Kilo active-turn resume remains open after the HTTP 400. Unattended wake, host loss and provider rate limiting also need runtime checks.
+- Kilo checkpoint-based task recovery passed on the local fixture. Same-session active-turn recovery remains open after the two distinct outcomes above. Unattended wake, host loss and live provider rate limiting also need runtime checks.
 - The two authorized GitHub issue handoffs and the full no-merge queue test remain open under [C3](https://github.com/dhs-shine/ai-assistant-platform/issues/107).
 
 The independent audit flagged missing test totals, provider identity and the detached-state check in the first evidence summary. The [sanitized receipts](c3-native-receipts.json) include those fields from the test reports, native session export and Git. A fresh audit found evidence for the initial rehearsal claims. The [decision log](c3-native-decisions.tsv) also records the later Kilo probes using their own receipts. The log was appended with the pinned upstream helper. Its timestamps record when the decisions were logged. The runtime durations above come from the individual test invocations.

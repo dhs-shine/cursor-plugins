@@ -10,14 +10,14 @@ The pinned [Autonomous run playbook](../../pstack/skills/poteto-mode/playbooks/a
 
 ## Test surface and contract
 
-Use the installed Codex CLI 0.169.0 and a disposable Responses endpoint on IPv4 loopback. There is no live model or provider call in this rehearsal. Run `codex exec --ignore-user-config --ephemeral --skip-git-repo-check --sandbox read-only --json` with a fixture-specific model and provider, one HTTP retry, one stream retry and a short idle limit. The fixture supplies no provider credential. Fail the run if the endpoint receives an authorization header. Keep the native provider selection command-scoped and use a temporary working directory. The fixture implements only `POST /v1/responses`.
+Use the installed Codex CLI 0.169.0 and a disposable Responses endpoint on IPv4 loopback. There is no live model or provider call in this rehearsal. Run `codex exec --ignore-user-config --ephemeral --skip-git-repo-check --sandbox read-only --json` with a fixture-specific model and provider, one HTTP retry, one stream retry and a short idle limit. The fixture supplies no provider credential. Fail the run if the endpoint receives an authorization header. Keep the native provider selection command-scoped and use a temporary working directory. Measure inference attempts on `POST /v1/responses`. The first control completed the turn but also issued `GET /v1/models`. Return HTTP 404 for that catalog path as in the successful control and count catalog requests separately from inference.
 
 | Case | Provider behavior | Evidence |
 | --- | --- | --- |
 | Control | Sends a complete text turn as SSE | A single HTTP request, the completion marker and native exit 0 establish the positive control. |
 | Transient rate limit | Sends HTTP 429 once, then completes on the next request | Observe the status sequence, native exit and actual completion marker. |
 | Persistent rate limit | Always sends HTTP 429 | Observe the number of requests, terminal result, and whether the client proceeded to a successful turn. |
-| Stalled stream | First response starts SSE and holds the connection open without more events, second sends a complete turn | Observe the first response remaining open through the retry, the retry interval and the recovered completion. |
+| Stalled stream | First response starts SSE and leaves the connection open without more events, second sends a complete turn | Observe the retry interval and recovered completion while the fixture supplies no further events on the first connection. |
 | Persistent stall | Every response starts SSE and stays open | Observe the retry count, native terminal result and lack of a successful turn. |
 
 Record HTTP attempt counts and timing separately from native JSON turn events. A second request alone does not prove recovery. Require a text marker and a completed native turn. A timeout imposed by the fixture controller is a blocked observation requiring investigation. If the control fails, fix the probe before interpreting any fault result.

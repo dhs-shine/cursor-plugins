@@ -1,0 +1,14 @@
+ts	phase	decision	why	evidence	result
+2026-12-02T08:45:22Z	start	Selected two historical adapter changes for local replay	A local rehearsal can check the queue using the original GitHub patches	c3-handoff-design.md#worklist-and-observed-gaps	ordered worklist 105 then 106
+2026-12-02T08:45:23Z	reproduce	Reproduced the missing Codex project registration on its original base	The active bundle was available before running the adapter	c3-handoff-receipts.json#issue-105	exit 1 with MODULE_NOT_FOUND
+2026-12-02T08:45:24Z	verify	Replayed and verified the original #105 patch	The original adapter probe must pass at the code-ready commit	c3-handoff-receipts.json#issue-105	probe exited 0 and two tests passed
+2026-12-02T08:47:00Z	recover	Read the finished #105 review again with CRLF normalized	The native terminal used CRLF and the first parser expected LF	c3-handoff-verification.md#issue-105	retained the existing test output and review
+2026-12-02T08:47:01Z	review	Gemini independently reviewed and retested #105	The reviewer ran the tests from a detached checkout at the recorded commit	c3-handoff-verification.md#issue-105	approved with two passing tests
+2026-12-02T08:47:01Z	handoff	Verified the local Git bundle for #105	The operator can inspect the reviewed branch at the same SHA	c3-handoff-verification.md#issue-105	local handoff with zero merges
+2026-12-02T08:47:02Z	reproduce	Reproduced the missing Google Antigravity VS Code registration on its original base	The active bundle was available before running the adapter	c3-handoff-verification.md#issue-106	exit 1 with Usage: node scripts/pstack-client.mjs
+2026-12-02T08:47:04Z	verify	Replayed and verified the original #106 patch	The original adapter probe must pass at the code-ready commit	c3-handoff-verification.md#issue-106	probe exited 0 and two tests passed
+2026-12-02T08:47:24Z	review	Gemini independently reviewed and retested #106	The reviewer ran the tests from a detached checkout at the recorded commit	c3-handoff-verification.md#issue-106	approved with two passing tests
+2026-12-02T08:47:24Z	handoff	Verified the local Git bundle for #106	The operator can inspect the reviewed branch at the same SHA	c3-handoff-verification.md#issue-106	local handoff with zero merges
+2026-12-02T08:47:58Z	audit	Verified that both bundles restored exactly the reviewed commits	A second repository imported both branches without moving trunk	c3-handoff-verification.md#handoff-and-order	two bundles restored and zero merges
+2026-12-02T08:47:58Z	audit	Supplied the report links for the first two #105 rows	Their original JSON fragment pointers did not give a navigable section	c3-handoff-verification.md#issue-105	original rows retained
+2026-12-02T08:48:58Z	audit	Added direct evidence for the #105 receipt recovery	The first audit found that the terminal line ending was missing from the JSON receipts	c3-handoff-receipts.json	raw counts failed to parse and normalized counts matched the review

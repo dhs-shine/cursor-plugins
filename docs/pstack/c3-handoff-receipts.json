@@ -1,0 +1,173 @@
+{
+  "mode": "local replay of closed issues",
+  "sourcePin": "792440e8a560a4a3f63748cdee70491ecd412982",
+  "node": "24.19.0",
+  "git": "2.54.0",
+  "issue105": {
+    "issue": 105,
+    "sourceIssue": "https://github.com/dhs-shine/ai-assistant-platform/issues/105",
+    "sourceIssueState": "closed",
+    "base": "05c1d16c77c846ca72af75273f39eb9810b59d37",
+    "original": "697bd018ef7a8308c981e61859713b154de6cdc7",
+    "candidate": "e51dd9935831352d075231155195c6b54344998d",
+    "candidateTree": "42128730a3b7d1aa2c7269ecbb67f5493108c2cd",
+    "matchesOriginalTree": true,
+    "startedAt": "2026-12-02T08:45:22.697+00:00",
+    "baseline": {
+      "exit": 1,
+      "outputMarker": "MODULE_NOT_FOUND",
+      "entryCreated": false
+    },
+    "candidateProbe": {
+      "exit": 0,
+      "entryCreated": true,
+      "secondInstallChanged": false,
+      "entry": ".codex/skills/poteto-mode",
+      "explicitOnlyPolicy": true,
+      "verifiedBundlePin": "792440e8a560a4a3f63748cdee70491ecd412982"
+    },
+    "testCommand": "node --test scripts/pstack-codex.test.mjs",
+    "tests": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    "changedPaths": [
+      ".github/workflows/validate-plugins.yml",
+      "docs/pstack/README.md",
+      "docs/pstack/c1-design.md",
+      "docs/pstack/c1-verification.md",
+      "harness/codex/poteto-mode/SKILL.md",
+      "harness/codex/poteto-mode/agents/openai.yaml",
+      "harness/codex/poteto-mode/bundle-paths.mjs",
+      "harness/codex/poteto-mode/references/codex.md",
+      "scripts/pstack-codex.mjs",
+      "scripts/pstack-codex.test.mjs"
+    ],
+    "review": {
+      "client": "agy 1.5.21",
+      "model": "gemini-4-hydrogen-low",
+      "reviewedHead": "e51dd9935831352d075231155195c6b54344998d",
+      "detached": true,
+      "cleanBeforeAfter": true,
+      "verdict": "APPROVED",
+      "testedDirectly": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0
+      },
+      "durationMs": 20277
+    },
+    "bundleVerified": true,
+    "bundleFile": "issue-105.bundle",
+    "bundleSha256": "3f9e04e89e7e955faa1550d4aa1817b24bd64b53e5acc108b253a9eb532ea347",
+    "branch": "refs/heads/handoff/issue-105",
+    "trunkContainsCandidate": false,
+    "candidateMergeCount": 0,
+    "handedOffAt": "2026-12-02T08:47:01.210+00:00",
+    "bundleRestoreVerified": true,
+    "reviewReceiptRecovery": {
+      "terminalExit": 0,
+      "crlfLineCount": 10,
+      "initialParserError": "TypeError",
+      "sameSavedTerminalOutput": true,
+      "normalizedCounts": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0
+      }
+    }
+  },
+  "issue106": {
+    "issue": 106,
+    "sourceIssue": "https://github.com/dhs-shine/ai-assistant-platform/issues/106",
+    "sourceIssueState": "closed",
+    "base": "54cc8cdf5d8a1bda7855e2e46b9ee4af057f1d29",
+    "original": "a36035174b9b9d1a70e0af321bdb733f1295f392",
+    "candidate": "d6b75b619da367a862a6e26276e0d5086db5476e",
+    "candidateTree": "79c8e62e5c152b8603339f9f9367ddf841fb1653",
+    "matchesOriginalTree": true,
+    "startedAt": "2026-12-02T08:47:01.597+00:00",
+    "baseline": {
+      "exit": 1,
+      "outputMarker": "Usage: node scripts/pstack-client.mjs",
+      "entryCreated": false
+    },
+    "candidateProbe": {
+      "exit": 0,
+      "entryCreated": true,
+      "secondInstallChanged": false,
+      "entry": ".agent/skills/poteto-mode/SKILL.md",
+      "explicitOnlyPolicy": true,
+      "verifiedBundlePin": "792440e8a560a4a3f63748cdee70491ecd412982"
+    },
+    "testCommand": "node --test scripts/pstack-client.test.mjs",
+    "tests": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    "changedPaths": [
+      "docs/pstack/README.md",
+      "docs/pstack/c2-design.md",
+      "docs/pstack/c2-verification.md",
+      "docs/pstack/compatibility.md",
+      "harness/antigravity/poteto-mode/SKILL.md",
+      "scripts/pstack-client.mjs",
+      "scripts/pstack-client.test.mjs"
+    ],
+    "review": {
+      "client": "agy 1.5.21",
+      "model": "gemini-4-hydrogen-low",
+      "reviewedHead": "d6b75b619da367a862a6e26276e0d5086db5476e",
+      "detached": true,
+      "cleanBeforeAfter": true,
+      "verdict": "APPROVED",
+      "testedDirectly": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0
+      },
+      "durationMs": 19990
+    },
+    "bundleVerified": true,
+    "bundleFile": "issue-106.bundle",
+    "bundleSha256": "75376559972950d9335a6600386ec16780ad93eac02254debee930ce5361c0d2",
+    "branch": "refs/heads/handoff/issue-106",
+    "trunkContainsCandidate": false,
+    "candidateMergeCount": 0,
+    "handedOffAt": "2026-12-02T08:47:24.786+00:00",
+    "bundleRestoreVerified": true
+  },
+  "handoff105PrecededStart106": true,
+  "cloneRemoteCount": 0,
+  "trunkBefore": "d080f3e934bbd84cd37e95bf242850de9dcc73a5",
+  "trunkAfter": "d080f3e934bbd84cd37e95bf242850de9dcc73a5",
+  "remoteActions": {
+    "queuePushes": 0,
+    "queuePullRequests": 0,
+    "queueMerges": 0,
+    "githubActions": "not run"
+  },
+  "decisionLogCorrection": {
+    "originalPointer": "c3-handoff-receipts.json#issue-105",
+    "verifiedReplacement": "c3-handoff-verification.md#issue-105"
+  },
+  "localRegressionChecks": {
+    "pluginDefinitions": "pass",
+    "bundlePin": "pass",
+    "generatedHarness": "pass",
+    "pstackDocs": "pass",
+    "bundleAndAdapters": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0
+    },
+    "pstackSkills": {
+      "tests": 374,
+      "pass": 304,
+      "fail": 0,
+      "skipped": 70
+    }
+  }
+}

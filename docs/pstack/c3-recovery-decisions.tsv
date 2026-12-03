@@ -6,3 +6,5 @@ ts	phase	decision	why	evidence	result
 2026-12-02T09:24:17Z	blocked	Stopped after the advised 429 persisted	The configured stream retry budget was consumed	c3-recovery-receipts.json	two HTTP 429 responses and no completion
 2026-12-02T09:24:17Z	timeout	Verified both temporary and persistent stalls	The fixture starts SSE then sends no more events	c3-recovery-receipts.json	temporary stall recovered and persistent one timed out
 2026-12-02T09:24:17Z	checkpoint	Kept the live provider gate open	The native executable used synthetic errors on a loopback provider	c3-recovery-verification.md#attention	C3 acceptance remains open
+2026-12-03T03:09:41Z	blocked	Observed the native context-window rejection twice	The provider returned a structured failure on HTTP 200	c3-recovery-receipts.json	one request and terminal exit 1 per run
+2026-12-03T03:09:41Z	verify	Reran the pending check from a fresh native Codex session	Checkpoint binds the next action to the expected HEAD and patch	c3-recovery-verification.md#context-window-rejection-and-checkpoint-pickup	two tests passed in the session and independent shell

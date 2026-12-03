@@ -1,4 +1,44 @@
 {
+  "contextWindowFollowUp": {
+    "dateKst": "2026-12-03",
+    "client": "codex-cli 0.169.0",
+    "fixture": "Responses SSE on IPv4 loopback",
+    "errorCode": "context_length_exceeded",
+    "runs": [
+      {
+        "passedCases": 8,
+        "statuses": [200],
+        "catalogRequests": 2,
+        "exit": 1,
+        "durationMs": 923
+      },
+      {
+        "passedCases": 8,
+        "statuses": [200],
+        "catalogRequests": 2,
+        "exit": 1,
+        "durationMs": 1038
+      }
+    ],
+    "failure": "context-window",
+    "turnCompleted": false,
+    "markerObserved": false,
+    "authorizationHeaderObserved": false,
+    "deadlineReached": false,
+    "checkpointPickup": {
+      "base": "ad57d41ec5426a11345e463eb3cfcc4f22443a53",
+      "bundle": "792440e8a560a4a3f63748cdee70491ecd412982",
+      "freshNativeSession": true,
+      "nativeTurnCompleted": true,
+      "baselineTests": { "exit": 1, "pass": 1, "fail": 1 },
+      "nativeTests": { "exit": 0, "pass": 2, "fail": 0 },
+      "independentTests": { "exit": 0, "pass": 2, "fail": 0 },
+      "changed": ["total.mjs"],
+      "patchDigestVerified": true,
+      "staleHeadRejected": true,
+      "unexpectedPathRejected": true
+    }
+  },
   "dateKst": "2026-12-02",
   "client": "codex-cli 0.169.0",
   "platform": "darwin",

@@ -28,6 +28,8 @@ const scenarios = [
     retryAfterSeconds: retryAdviceSeconds, failure: "http-429" },
   { name: "transient-stall", outcomes: ["stall", "complete"], expectedStatuses: [200, 200], failure: null },
   { name: "persistent-stall", outcomes: ["stall"], expectedStatuses: [200, 200], failure: "stream-timeout" },
+  { name: "context-window-rejection", outcomes: ["context-window", "complete"], expectedStatuses: [200],
+    failure: "context-window" },
 ];
 const fixtureErrors = {
   "rate-limit": { status: 429, type: "rate_limit_error" },
@@ -67,6 +69,7 @@ function parseEvents(stdout) {
 function describeFailure(events) {
   const turnFailure = events.findLast((event) => event.type === "turn.failed");
   const message = turnFailure?.error?.message ?? "";
+  if (/context window/i.test(message)) return "context-window";
   if (/\b429\b|rate.limit/i.test(message)) return "http-429";
   if (/idle|timed?\s*out|timeout/i.test(message)) return "stream-timeout";
   return turnFailure ? "other" : null;
@@ -121,6 +124,16 @@ async function observe({ name, outcomes, retryAfterSeconds }, cwd) {
     response.writeHead(200, { "Content-Type": "text/event-stream" });
     response.write(frame("response.created", { response: { id } }));
     if (outcome === "stall") return;
+    if (outcome === "context-window") {
+      response.end(frame("response.failed", {
+        response: {
+          id,
+          status: "failed",
+          error: { code: "context_length_exceeded", message: "Synthetic input rejected." },
+        },
+      }));
+      return;
+    }
 
     const item = {
       id: `msg_pstack_${index + 1}`,

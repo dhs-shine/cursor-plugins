@@ -32,6 +32,10 @@ The separate pickup rehearsal used an installed Codex session on its configured 
 
 For a terminal context-window error, keep the last verified revision, current patch scope and pending command in the checkpoint. Start a fresh authorized session in that worktree and verify those values before running the pending command. Use the completion predicate of the actual task to determine whether to advance. See the [follow-up receipts](c3-recovery-receipts.json) and [decision log](c3-recovery-decisions.tsv).
 
+## Live Antigravity provider observation
+
+On 2026-12-03 KST, Antigravity CLI 1.5.21 ran one bounded prompt in sandboxed plan mode against the existing configured provider. In 8.41 seconds the CLI exited 0 and returned the expected marker in its native `event: result` record. The native stream contained no structured quota status or retry advice. This observation confirms the healthy live path for that invocation. The separate loopback tests above still supply the controlled 429 and retry evidence. An earlier Antigravity editor run stopped at a displayed personal usage limit before a tool ran. Its retained report does not identify an HTTP status or retry delay. [Live observation receipt](c3-wake-and-live-provider-receipt.json) · [Earlier editor result](https://github.com/dhs-shine/ai-assistant-platform/pull/116)
+
 ## Attention
 
-The loopback runs used an installed CLI and injected provider responses. Automatic history compaction, a real provider context cap, live provider throttling, agy and Kilo retry behavior, unattended recovery after host loss, and the second operator-designated GitHub task remain open under [C3 #107](https://github.com/dhs-shine/ai-assistant-platform/issues/107).
+The loopback runs used an installed CLI and injected provider responses. Automatic history compaction, a real provider context cap, live provider throttling, agy and Kilo retry behavior, unattended recovery after host loss, and green GitHub CI for the two pilot candidates remain open under [C3 #107](https://github.com/dhs-shine/ai-assistant-platform/issues/107).

@@ -1,0 +1,113 @@
+{
+  "scheduledPickup": {
+    "case": "launchd-timer-after-originating-process-crash",
+    "verdict": "passed-on-awake-host",
+    "host": "macOS arm64",
+    "client": "codex-cli 0.169.0",
+    "interpreter": "3.9.6",
+    "fixtureHead": "2739cf7e645c13ab7b5afe0e1f7dc0c26fadc960",
+    "driverExitCode": -9,
+    "bootstrapExit": 0,
+    "timerSeconds": 12,
+    "launchOnlyOnce": true,
+    "runAtLoad": false,
+    "orderEvidence": {
+      "orderedArtifacts": [
+        "checkpoint.json",
+        "probe.plist",
+        "worker-start.json",
+        "worker.json"
+      ],
+      "secondsAfterPlistPublished": 12.113,
+      "controllerWaitForSIGKILLPrecedesPlistPublication": true
+    },
+    "clockCorrection": {
+      "initialVerdict": "inconclusive",
+      "discardedCrossProcessMonotonicDifferenceSeconds": -6.547,
+      "reason": "macOS Python 3.9 monotonic has a process-local reference"
+    },
+    "scheduledWorker": {
+      "cliStarted": true,
+      "headMatched": true,
+      "launchdParent": true,
+      "revision": "2739cf7e645c13ab7b5afe0e1f7dc0c26fadc960",
+      "exitCode": 0,
+      "sameSession": true,
+      "originalMarkerRestored": true,
+      "completedNativeTurn": true,
+      "pendingCommandExecutions": 1,
+      "pendingCommandExit": 0,
+      "toolTestCounts": {
+        "pass": 2,
+        "fail": 0
+      },
+      "cleanAfter": true
+    },
+    "independentRun": {
+      "exitCode": 0,
+      "pass": 2,
+      "fail": 0
+    },
+    "staleGuard": {
+      "exitCode": 20,
+      "cliStarted": false,
+      "headMatched": false
+    },
+    "bootUnchanged": true,
+    "noRemotes": true,
+    "bootoutExit": 3,
+    "temporaryServiceAbsentAfterCleanup": true,
+    "nativeCliInvocations": 2,
+    "reportedUsage": {
+      "prepare": {
+        "input_tokens": 20500,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 17,
+        "reasoning_output_tokens": 0
+      },
+      "resume": {
+        "input_tokens": 83552,
+        "cached_input_tokens": 69376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 275,
+        "reasoning_output_tokens": 54
+      }
+    }
+  },
+  "liveProviderCheck": {
+    "client": "Antigravity CLI 1.5.21",
+    "invocations": 1,
+    "exitCode": 0,
+    "elapsedSeconds": 8.41,
+    "watchdog": false,
+    "terminalResultObserved": true,
+    "healthyMarkerObserved": true,
+    "quotaStatusObserved": [],
+    "retryAdviceObserved": false,
+    "toolEventCount": 0,
+    "verdict": "healthy-no-quota-event",
+    "nativeEventField": "event",
+    "initialVerdict": "inconclusive",
+    "terminalStatus": "SUCCESS",
+    "reportedUsage": {
+      "input_tokens": 11991,
+      "output_tokens": 202,
+      "thinking_tokens": 193,
+      "cache_read_tokens": 0,
+      "total_tokens": 12193
+    }
+  },
+  "independentReview": {
+    "verdict": "approved-for-awake-host-pickup-and-healthy-live-provider-observation",
+    "freshNodeRun": {
+      "exitCode": 0,
+      "pass": 2,
+      "fail": 0
+    },
+    "controllerAndArtifactOrderingConfirmed": true,
+    "sameSessionAndToolOutputConfirmed": true,
+    "staleHeadRefusalConfirmed": true,
+    "providerEventResultAndHealthyMarkerConfirmed": true
+  }
+}

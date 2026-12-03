@@ -26,4 +26,4 @@ The installed macOS `launchd.plist(5)` documents a user-calendar or interval tri
 
 A missing session ID, unexpected checkout change, denied launchd domain or owner still alive ends the relevant scenario. The scheduled worker exits before a provider call on stale HEAD or unexpected paths. The observer uses a private label and cleans only that label. Inspect receipt timestamps instead of inferring completion from an empty process list. If a resumed turn emits only a marker without executing the pending test, record session continuity independently and leave the task unfinished. No server, supervisor or persistent configuration is added.
 
-Status. Design recorded. Scheduled pickup, stale-checkpoint refusal and one live provider observation are planned.
+Status. Scheduled pickup on an awake host and stale-checkpoint refusal passed. A live agy request completed without a quota event. [Measured results](c3-native-verification.md#scheduled-pickup-after-an-originating-process-crash) · [Sanitized receipt](c3-wake-and-live-provider-receipt.json)

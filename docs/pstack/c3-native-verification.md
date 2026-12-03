@@ -60,6 +60,16 @@ A second invocation used the same installed client, provider profile, worktree a
 
 This run used two Kilo CLI invocations and observed no interactive approvals. The client reported a resume cost value of 0.003061525 for three completed steps. The interrupted call did not emit a completed-step cost. Billing totals are unavailable. [Active-tool receipt](c3-kilo-active-tool-receipt.json) · [Probe design](c3-native-design.md#kilo-interruption-after-a-local-tool-starts)
 
+## Scheduled pickup after an originating process crash
+
+On 2026-12-03 KST, a private macOS fixture committed two Node tests and the pinned Session pickup text. An owned process started Codex CLI 0.169.0, waited for a saved native session and wrote the pending command and fixture HEAD to a checkpoint. The controller sent SIGKILL, waited for the process to exit and then bootstrapped a temporary one-shot job in the existing user's launchd domain. The observer's only work after registration was to collect evidence and clean up the temporary job.
+
+The job wrote its start record 12.113 seconds after the plist was written. Its parent was launchd. It checked the checkout, resumed the same native session, restored the original marker and invoked the pending test command once. The command and an independent shell rerun each passed both tests. The stale-HEAD control refused the task before opening the CLI. A service lookup confirmed the unique registration was absent after cleanup. The Mac's boot time was unchanged.
+
+The first receipt's cross-process clock comparison was inconclusive. Python 3.9.6 on macOS does not give separate processes a shared reference for `monotonic_ns()`. The controller's wait-before-bootstrap order and the checkpoint, plist, worker-start and completion file timestamps establish the sequence. [Python clock documentation](https://docs.python.org/3.10/library/time.html#time.monotonic) · [Sanitized receipt](c3-wake-and-live-provider-receipt.json)
+
+The scheduled job ran after the originating process died while the Mac and login session stayed active. This result covers a process crash and timed pickup under the native OS scheduler. `StartInterval` jobs can miss an interval during sleep. The temporary GUI-domain registration ends with the login session. A machine reboot, login loss, system sleep and unattended wake from a powered-off host have separate acceptance conditions. [Verification design](c3-wake-and-live-provider-design.md)
+
 ## Independent review
 
 Use a fresh native review conversation with its own worktree and a read-only task. Give it the exact base and candidate commit, the expected behavior and the test command. Ask it to confirm HEAD, inspect the diff and rerun the actual test. Verify the detached worktree is clean after review.
@@ -81,7 +91,7 @@ A fresh agy session used Gemini 4 Hydrogen Low in plan mode with the native term
 
 Reviewed by Gemini 4 Hydrogen Low.
 
-- Kilo recovered the fixture in the same session after an active local tool was interrupted. The earlier HTTP 400 and deadline remain recorded for the boundary before a local tool was observed. A fresh session with the saved checkpoint remains the fallback. Unattended wake, host loss and live provider rate limiting still need runtime checks.
+- Kilo recovered the fixture in the same session after an active local tool was interrupted. The earlier HTTP 400 and deadline remain recorded for the boundary before a local tool was observed. A fresh session with the saved checkpoint remains the fallback. Timed pickup on an awake Mac passed. Host reboot, sleep or logout and live provider rate limiting still need runtime checks.
 - The two authorized GitHub issue handoffs and the full no-merge queue test remain open under [C3](https://github.com/dhs-shine/ai-assistant-platform/issues/107).
 
 The independent audit flagged missing test totals, provider identity and the detached-state check in the first evidence summary. The [sanitized receipts](c3-native-receipts.json) include those fields from the test reports, native session export and Git. A fresh audit found evidence for the initial rehearsal claims. The [decision log](c3-native-decisions.tsv) also records the later Kilo probes using their own receipts. The log was appended with the pinned upstream helper. Its timestamps record when the decisions were logged. The runtime durations above come from the individual test invocations.

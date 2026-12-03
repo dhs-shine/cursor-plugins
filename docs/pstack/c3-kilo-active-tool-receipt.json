@@ -1,0 +1,68 @@
+{
+  "model": "google-vertex/gemini-3.1-flash-lite",
+  "fixtureHead": "6cf9f2c2c11c03a13fe6b4c4c369d227bcaab40d",
+  "baselineTests": {
+    "exitCode": 1,
+    "pass": 1,
+    "fail": 1
+  },
+  "initial": {
+    "exitCode": -2,
+    "seconds": 8.745,
+    "timedOut": false,
+    "sessionIdObserved": true,
+    "sameSession": null,
+    "observedActiveToolBeforeSignal": true,
+    "signalAfterSeconds": 8.644,
+    "readyMarkerWritten": true,
+    "stepStarts": 1,
+    "completedSteps": 0,
+    "toolOutcomes": {},
+    "errorKind": null,
+    "originalMarkerInResponse": false
+  },
+  "resume": {
+    "exitCode": 0,
+    "seconds": 11.06,
+    "timedOut": false,
+    "sessionIdObserved": true,
+    "sameSession": true,
+    "observedActiveToolBeforeSignal": false,
+    "signalAfterSeconds": null,
+    "readyMarkerWritten": true,
+    "stepStarts": 3,
+    "completedSteps": 3,
+    "toolOutcomes": {
+      "read:completed": 1,
+      "bash:completed": 1
+    },
+    "errorKind": null,
+    "originalMarkerInResponse": true
+  },
+  "finalTests": {
+    "exitCode": 0,
+    "pass": 2,
+    "fail": 0
+  },
+  "headPreserved": true,
+  "oneFilePatch": true,
+  "noRemote": true,
+  "clientVersion": "7.8.40",
+  "upstreamPin": "792440e8a560a4a3f63748cdee70491ecd412982",
+  "case": "interrupt-during-active-local-shell-tool",
+  "nativeInvocationCount": 2,
+  "approvalPromptsObserved": 0,
+  "resumeToolEvidence": {
+    "openedPickupPlaybook": true,
+    "repairCommandExit": 0,
+    "noHoldRerun": true
+  },
+  "resumeReportedCost": "0.003061525",
+  "initialReportedCost": null,
+  "nativeExportEvidence": {
+    "originalMarkerMatchesFinalAssistant": true,
+    "markerAbsentFromResumePrompt": true,
+    "holdCommandExportedAsRunning": true,
+    "readyFileDuringInitialToolWindow": true
+  }
+}

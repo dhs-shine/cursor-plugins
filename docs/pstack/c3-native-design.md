@@ -68,4 +68,4 @@ The new fixture observes a local hold command while it is active. It measures na
 
 The controller owns a disposable fixture and its process groups. It checks the recorded SHA and changed paths before resume, including untracked files outside the known fixture markers. A stale SHA or an unexpected file ends the probe. If the repair occurs but the client exits before reporting, preserve the patch evidence and mark context recovery only when the original marker is independently observed in the response. The direct test rerun must pass with zero failures. Keep the raw native event stream and session ID private. Record sanitized counts, command results, and a decision trail in the fork. No adapter or persistent default changes are planned.
 
-Status. The native in-flight command check is planned. The existing checkpoint-based fallback remains available.
+Status. The [active-tool recovery receipt](c3-kilo-active-tool-receipt.json) records successful same-session completion for this fixture. The existing checkpoint-based fallback remains available.

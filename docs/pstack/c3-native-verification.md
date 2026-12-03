@@ -52,6 +52,14 @@ cd "$pstack_worktree" &&
 
 The [receipts](c3-native-receipts.json) and [decision log](c3-native-decisions.tsv) record the fixture results. Active-turn native continuity and checkpoint-based task completion have different outcomes.
 
+## Kilo recovery during an active local tool
+
+On 2026-12-03 KST, Kilo CLI 7.8.40 with Vertex Gemini 3.1 Flash Lite started a local Node hold command in a private Git fixture. The separate controller observed the ready marker, its live child process and the native session ID before sending SIGINT at 8.644 s. The client exited by signal with one started step and zero completed steps. The fixture remained at the recorded HEAD, and the original test run had one pass and one failure.
+
+A second invocation used the same installed client, provider profile, worktree and explicit session ID. It read the pinned Session pickup text and ran the pending one-file repair with the saved HEAD. The command exited 0 and the answer recovered the random identifier from the first prompt. The second prompt omitted that identifier. The local native export independently confirms the marker match, its absence from the resume prompt and the interrupted Bash tool in a running state. The ready file was written after that tool started and before the resume prompt. The hold command ran only in the first invocation. The resumed client completed in 11.06 s, and an independent shell rerun confirmed two passing tests and zero failures. Git HEAD remained fixed and only the fixture source changed.
+
+This run used two Kilo CLI invocations and observed no interactive approvals. The client reported a resume cost value of 0.003061525 for three completed steps. The interrupted call did not emit a completed-step cost. Billing totals are unavailable. [Active-tool receipt](c3-kilo-active-tool-receipt.json) · [Probe design](c3-native-design.md#kilo-interruption-after-a-local-tool-starts)
+
 ## Independent review
 
 Use a fresh native review conversation with its own worktree and a read-only task. Give it the exact base and candidate commit, the expected behavior and the test command. Ask it to confirm HEAD, inspect the diff and rerun the actual test. Verify the detached worktree is clean after review.
@@ -73,7 +81,7 @@ A fresh agy session used Gemini 4 Hydrogen Low in plan mode with the native term
 
 Reviewed by Gemini 4 Hydrogen Low.
 
-- Kilo checkpoint-based task recovery passed on the local fixture. Same-session active-turn recovery remains open after the two distinct outcomes above. Unattended wake, host loss and live provider rate limiting also need runtime checks.
+- Kilo recovered the fixture in the same session after an active local tool was interrupted. The earlier HTTP 400 and deadline remain recorded for the boundary before a local tool was observed. A fresh session with the saved checkpoint remains the fallback. Unattended wake, host loss and live provider rate limiting still need runtime checks.
 - The two authorized GitHub issue handoffs and the full no-merge queue test remain open under [C3](https://github.com/dhs-shine/ai-assistant-platform/issues/107).
 
 The independent audit flagged missing test totals, provider identity and the detached-state check in the first evidence summary. The [sanitized receipts](c3-native-receipts.json) include those fields from the test reports, native session export and Git. A fresh audit found evidence for the initial rehearsal claims. The [decision log](c3-native-decisions.tsv) also records the later Kilo probes using their own receipts. The log was appended with the pinned upstream helper. Its timestamps record when the decisions were logged. The runtime durations above come from the individual test invocations.

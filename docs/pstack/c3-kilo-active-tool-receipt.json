@@ -64,5 +64,15 @@
     "markerAbsentFromResumePrompt": true,
     "holdCommandExportedAsRunning": true,
     "readyFileDuringInitialToolWindow": true
+  },
+  "independentReview": {
+    "verdict": "approved-for-active-local-tool-case",
+    "freshTests": {
+      "exitCode": 0,
+      "pass": 2,
+      "fail": 0
+    },
+    "oneFilePatchConfirmed": true,
+    "nativeExportPredicatesConfirmed": true
   }
 }

@@ -287,5 +287,222 @@
         "deadlineReached": false
       }
     ]
-  ]
+  ],
+  "terminalQuotaFollowUp": {
+    "dateKst": "2026-12-03",
+    "client": "codex-cli 0.169.0",
+    "scope": "native-client-loopback-injected-errors",
+    "runs": [
+      {
+        "caseCount": 10,
+        "matched": 10,
+        "quotaAndControlCases": [
+          {
+            "name": "transient-429-with-advice",
+            "requests": [
+              {
+                "outcome": "rate-limit",
+                "status": 429,
+                "startedMs": 733,
+                "retryAfterSeconds": 1
+              },
+              {
+                "outcome": "complete",
+                "status": 200,
+                "startedMs": 1738
+              }
+            ],
+            "catalogRequests": 2,
+            "authorizationHeaderObserved": false,
+            "unexpectedRequest": false,
+            "exit": 0,
+            "signal": null,
+            "deadlineReached": false,
+            "durationMs": 2359,
+            "turnCompleted": true,
+            "markerObserved": true,
+            "failure": null,
+            "matchesExpected": true
+          },
+          {
+            "name": "persistent-429-with-advice",
+            "requests": [
+              {
+                "outcome": "rate-limit",
+                "status": 429,
+                "startedMs": 669,
+                "retryAfterSeconds": 1
+              },
+              {
+                "outcome": "rate-limit",
+                "status": 429,
+                "startedMs": 1675,
+                "retryAfterSeconds": 1
+              }
+            ],
+            "catalogRequests": 2,
+            "authorizationHeaderObserved": false,
+            "unexpectedRequest": false,
+            "exit": 1,
+            "signal": null,
+            "deadlineReached": false,
+            "durationMs": 1871,
+            "turnCompleted": false,
+            "markerObserved": false,
+            "failure": "http-429",
+            "matchesExpected": true
+          },
+          {
+            "name": "usage-limit-429-with-advice",
+            "requests": [
+              {
+                "outcome": "usage-limit",
+                "status": 429,
+                "startedMs": 620,
+                "retryAfterSeconds": 1
+              }
+            ],
+            "catalogRequests": 2,
+            "authorizationHeaderObserved": false,
+            "unexpectedRequest": false,
+            "exit": 1,
+            "signal": null,
+            "deadlineReached": false,
+            "durationMs": 832,
+            "turnCompleted": false,
+            "markerObserved": false,
+            "failure": "usage-limit",
+            "matchesExpected": true
+          },
+          {
+            "name": "insufficient-quota-429-with-advice",
+            "requests": [
+              {
+                "outcome": "insufficient-quota",
+                "status": 429,
+                "startedMs": 595,
+                "retryAfterSeconds": 1
+              }
+            ],
+            "catalogRequests": 2,
+            "authorizationHeaderObserved": false,
+            "unexpectedRequest": false,
+            "exit": 1,
+            "signal": null,
+            "deadlineReached": false,
+            "durationMs": 823,
+            "turnCompleted": false,
+            "markerObserved": false,
+            "failure": "insufficient-quota",
+            "matchesExpected": true
+          }
+        ]
+      },
+      {
+        "caseCount": 10,
+        "matched": 10,
+        "quotaAndControlCases": [
+          {
+            "name": "transient-429-with-advice",
+            "requests": [
+              {
+                "outcome": "rate-limit",
+                "status": 429,
+                "startedMs": 784,
+                "retryAfterSeconds": 1
+              },
+              {
+                "outcome": "complete",
+                "status": 200,
+                "startedMs": 1788
+              }
+            ],
+            "catalogRequests": 2,
+            "authorizationHeaderObserved": false,
+            "unexpectedRequest": false,
+            "exit": 0,
+            "signal": null,
+            "deadlineReached": false,
+            "durationMs": 2221,
+            "turnCompleted": true,
+            "markerObserved": true,
+            "failure": null,
+            "matchesExpected": true
+          },
+          {
+            "name": "persistent-429-with-advice",
+            "requests": [
+              {
+                "outcome": "rate-limit",
+                "status": 429,
+                "startedMs": 783,
+                "retryAfterSeconds": 1
+              },
+              {
+                "outcome": "rate-limit",
+                "status": 429,
+                "startedMs": 1786,
+                "retryAfterSeconds": 1
+              }
+            ],
+            "catalogRequests": 2,
+            "authorizationHeaderObserved": false,
+            "unexpectedRequest": false,
+            "exit": 1,
+            "signal": null,
+            "deadlineReached": false,
+            "durationMs": 1997,
+            "turnCompleted": false,
+            "markerObserved": false,
+            "failure": "http-429",
+            "matchesExpected": true
+          },
+          {
+            "name": "usage-limit-429-with-advice",
+            "requests": [
+              {
+                "outcome": "usage-limit",
+                "status": 429,
+                "startedMs": 1066,
+                "retryAfterSeconds": 1
+              }
+            ],
+            "catalogRequests": 2,
+            "authorizationHeaderObserved": false,
+            "unexpectedRequest": false,
+            "exit": 1,
+            "signal": null,
+            "deadlineReached": false,
+            "durationMs": 1288,
+            "turnCompleted": false,
+            "markerObserved": false,
+            "failure": "usage-limit",
+            "matchesExpected": true
+          },
+          {
+            "name": "insufficient-quota-429-with-advice",
+            "requests": [
+              {
+                "outcome": "insufficient-quota",
+                "status": 429,
+                "startedMs": 815,
+                "retryAfterSeconds": 1
+              }
+            ],
+            "catalogRequests": 2,
+            "authorizationHeaderObserved": false,
+            "unexpectedRequest": false,
+            "exit": 1,
+            "signal": null,
+            "deadlineReached": false,
+            "durationMs": 1059,
+            "turnCompleted": false,
+            "markerObserved": false,
+            "failure": "insufficient-quota",
+            "matchesExpected": true
+          }
+        ]
+      }
+    ]
+  }
 }

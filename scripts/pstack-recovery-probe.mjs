@@ -26,6 +26,10 @@ const scenarios = [
     retryAfterSeconds: retryAdviceSeconds, failure: null },
   { name: "persistent-429-with-advice", outcomes: ["rate-limit"], expectedStatuses: [429, 429],
     retryAfterSeconds: retryAdviceSeconds, failure: "http-429" },
+  { name: "usage-limit-429-with-advice", outcomes: ["usage-limit", "complete"], expectedStatuses: [429],
+    retryAfterSeconds: retryAdviceSeconds, failure: "usage-limit" },
+  { name: "insufficient-quota-429-with-advice", outcomes: ["insufficient-quota", "complete"], expectedStatuses: [429],
+    retryAfterSeconds: retryAdviceSeconds, failure: "insufficient-quota" },
   { name: "transient-stall", outcomes: ["stall", "complete"], expectedStatuses: [200, 200], failure: null },
   { name: "persistent-stall", outcomes: ["stall"], expectedStatuses: [200, 200], failure: "stream-timeout" },
   { name: "context-window-rejection", outcomes: ["context-window", "complete"], expectedStatuses: [200],
@@ -33,6 +37,8 @@ const scenarios = [
 ];
 const fixtureErrors = {
   "rate-limit": { status: 429, type: "rate_limit_error" },
+  "usage-limit": { status: 429, type: "usage_limit_reached" },
+  "insufficient-quota": { status: 429, type: "billing_error", code: "insufficient_quota" },
   unavailable: { status: 503, type: "server_error" },
 };
 
@@ -70,6 +76,8 @@ function describeFailure(events) {
   const turnFailure = events.findLast((event) => event.type === "turn.failed");
   const message = turnFailure?.error?.message ?? "";
   if (/context window/i.test(message)) return "context-window";
+  if (/usage limit/i.test(message)) return "usage-limit";
+  if (/quota exceeded/i.test(message)) return "insufficient-quota";
   if (/\b429\b|rate.limit/i.test(message)) return "http-429";
   if (/idle|timed?\s*out|timeout/i.test(message)) return "stream-timeout";
   return turnFailure ? "other" : null;
@@ -115,8 +123,9 @@ async function observe({ name, outcomes, retryAfterSeconds }, cwd) {
         headers["Retry-After"] = String(retryAfterSeconds);
         attempt.retryAfterSeconds = retryAfterSeconds;
       }
-      response.writeHead(error.status, headers);
-      response.end(JSON.stringify({ error: { message: `Fixture HTTP ${error.status}`, type: error.type } }));
+      const { status, ...details } = error;
+      response.writeHead(status, headers);
+      response.end(JSON.stringify({ error: { message: `Fixture HTTP ${status}`, ...details } }));
       return;
     }
 
@@ -192,7 +201,7 @@ function matchesExpected(result, scenario) {
     ? scenario.retryAfterSeconds * 1_000
     : scenario.outcomes[0] === "stall" ? idleMs : 0;
   // Allow rounding and small differences between client and server timing.
-  const delayObserved = expectedDelayMs === 0
+  const delayObserved = scenario.expectedStatuses.length === 1 || expectedDelayMs === 0
     || (retry && retry.startedMs - first.startedMs >= expectedDelayMs - 50);
   return isDeepStrictEqual(statuses, scenario.expectedStatuses)
     && Boolean(delayObserved)

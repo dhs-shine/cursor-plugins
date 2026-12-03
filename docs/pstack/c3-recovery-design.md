@@ -56,4 +56,4 @@ Extend `scripts/pstack-recovery-probe.mjs` with one case for each structure. Inc
 
 Run the completed ten-case probe twice, plus syntax, bundle and drift checks. A zero exit after a terminal quota, a second inference request, a leaked authorization header, or a missing native failure makes the affected run fail. The recorded queue guidance leaves the current operation pending when the provider limit terminates it. The existing native pickup evidence and the AAP legacy-run exercise cover resumption separately. This fixture supplies synthetic errors on loopback and measures the installed native CLI. Live quota events and real billed usage are outside this invocation. No provider settings or runtime defaults are changed.
 
-Status. Design committed. Two terminal quota variants and their controls await execution.
+Status. Both terminal quota variants and their controls passed in two runs. [Verification record](c3-recovery-verification.md#terminal-usage-and-billing-429-responses)

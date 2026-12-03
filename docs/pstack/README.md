@@ -57,7 +57,7 @@ Use the [native recovery and independent review guide](c3-native-verification.md
 
 See the [C3 sequential handoff verification](c3-handoff-verification.md) for the two-issue local replay, the detached reviews and the no-merge checks.
 
-See the [C3 provider failure rehearsal](c3-recovery-verification.md) for measured Codex behavior on HTTP 429, retryable HTTP errors and stalled streams.
+See the [C3 provider failure rehearsal](c3-recovery-verification.md) for measured Codex behavior on HTTP 429, retryable HTTP errors, stalled streams and context-window rejection with checkpoint pickup.
 
 ## Update, roll back, and remove
 

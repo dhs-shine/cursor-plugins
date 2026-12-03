@@ -24,6 +24,14 @@ The 429 results follow two retry layers. The HTTP transport allows retries for 5
 
 Keep the exit condition open. Record the last verified HEAD, native session ID, terminal reason, retry advice when available and the first unfinished action in the local checkpoint. Append the decision with the pinned `show-me-your-work/scripts/log.sh`. Before continuing, verify the worktree and recheck the provider's availability or quota. Resume by the recorded ID and rerun the pending check. A failed or missing turn does not release the next queued task. See the [session recovery procedure](c3-native-verification.md#continue-a-local-task).
 
+## Context-window rejection and checkpoint pickup
+
+On 2026-12-03 KST two complete runs of the probe matched the expected result in all eight cases. The new case sends HTTP 200 and then the SSE event `response.failed` with error code `context_length_exceeded`. Codex CLI 0.169.0 reported a context-window error, exited 1 after one inference request, and emitted neither a completion marker nor `turn.completed`. A second request would have received a valid completion. Both runs ended before the controller deadline and sent no authorization header. The fixture shape follows the [pinned Codex SSE test](https://github.com/openai/codex/blob/rust-v0.169.0/codex-rs/codex-api/src/sse/responses.rs#L1119-L1128).
+
+The separate pickup rehearsal used an installed Codex session on its configured provider and bundle `792440e8a560a4a3f63748cdee70491ecd412982`. A disposable Git fixture recorded a failing baseline and a one-file pending patch. A fresh read-only `$poteto-mode` invocation read the checkpoint and the pinned Session pickup playbook. It confirmed the saved HEAD and `total.mjs` scope, then ran `node --test --test-reporter=tap total.test.mjs`. The native tool and an independent terminal each observed exit 0 and two passing tests. Git HEAD, the one allowed changed file and its digest agreed before and after. Separate scope checks rejected a stale expected HEAD and an unexpected untracked file.
+
+For a terminal context-window error, keep the last verified revision, current patch scope and pending command in the checkpoint. Start a fresh authorized session in that worktree and verify those values before running the pending command. Use the completion predicate of the actual task to determine whether to advance. See the [follow-up receipts](c3-recovery-receipts.json) and [decision log](c3-recovery-decisions.tsv).
+
 ## Attention
 
-The run used an installed CLI and injected HTTP responses from a loopback provider. Live provider throttling, agy and Kilo retry behavior, unattended recovery after host loss, and new operator-designated GitHub work remain open under [C3 #107](https://github.com/dhs-shine/ai-assistant-platform/issues/107).
+The loopback runs used an installed CLI and injected provider responses. Automatic history compaction, a real provider context cap, live provider throttling, agy and Kilo retry behavior, unattended recovery after host loss, and the second operator-designated GitHub task remain open under [C3 #107](https://github.com/dhs-shine/ai-assistant-platform/issues/107).

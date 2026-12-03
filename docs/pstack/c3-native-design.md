@@ -48,3 +48,24 @@ The clean branch `codex/pstack-c3-kilo-checkpoint` starts at `d59802b3620418209d
 If interrupting the client races with a completed turn, record a completed-turn result. If the candidate HEAD has changed or another file is dirty, refuse to resume from the old checkpoint. If neither authorized session can perform the repair, record the tool error and any verified evidence. If a retry finds the desired fixture contents, run the tests on that state. Local process interruption, provider rejection and fixture task recovery each have an independent verdict. Host shutdown, unattended wake and the GitHub queue have separate acceptance cases.
 
 Status. The native replay is recorded in the [Kilo checkpoint follow-up](c3-native-verification.md#kilo-checkpoint-follow-up). The temporary checkout’s command catalog omitted the wrapper, so the rehearsal named the pinned pickup workflow explicitly. Same-session recovery reached the controller deadline. A fresh session received the checkpoint as a native file attachment and ran the pending repair and tests.
+
+## Kilo interruption after a local tool starts
+
+### Baseline and scope
+
+The clean branch `codex/pstack-c3-kilo-active-tool` starts from fork `main@bf283e69364580e87f2926b874c3c7260ca47991`. This is the next [C3 #107](https://github.com/dhs-shine/ai-assistant-platform/issues/107) acceptance check after the two AAP pilot submissions. The prior Kilo experiments interrupted after a native `step_start` event. That event alone cannot establish that a pending shell command acquired the workspace or started its side effect. The native CLI can restore a completed checkpoint. Its active-turn recovery has returned HTTP 400 once and reached the watch deadline in a second experiment. [Earlier client evidence](c3-native-verification.md#kilo-checkpoint-follow-up)
+
+The new fixture observes a local hold command while it is active. It measures native recovery at this specific boundary using Kilo's normal terminal policy and its existing Vertex profile. A successful fixture would add evidence for one failure boundary. Client crashes and timeouts at other boundaries, account throttling, host reboot, and unattended wake have independent acceptance conditions.
+
+### Procedure and acceptance
+
+1. In a private standalone Git fixture with no remotes, commit a failing two-test JavaScript example and two local commands. The hold command writes a private readiness marker and waits at most 45 seconds. The repair command verifies the expected base revision, changes only the one fixture source file and runs the two tests. Preserve both the failing command and the exact expected patch in the controller.
+2. Start the installed Kilo CLI with the existing Vertex model and JSON output. Require a native session ID, an active owned child and the hold marker before sending SIGINT once to the process group. The first prompt contains a random marker kept out of the resume prompt. If the hold never starts or the process completes first, report that boundary as inconclusive.
+3. Record the client exit and verify the original Git HEAD and clean tracked source. Resume only the captured native session ID, at the same worktree, with the same client and permissions. The resumed turn must recover the original marker and perform the pending repair and tests. Check the resulting patch and rerun the tests separately. The marker and actual one-file patch are distinct predicates.
+4. Limit each Kilo invocation to 75 seconds and use at most two calls in this check. Record tool denial, provider rejection, incorrect marker, missing patch, or timeout separately. Retain the existing fresh-session checkpoint procedure as the documented recovery path if native continuation does not complete. Run no production deployment or host power operation.
+
+### Failure and rollback checks
+
+The controller owns a disposable fixture and its process groups. It checks the recorded SHA and changed paths before resume, including untracked files outside the known fixture markers. A stale SHA or an unexpected file ends the probe. If the repair occurs but the client exits before reporting, preserve the patch evidence and mark context recovery only when the original marker is independently observed in the response. The direct test rerun must pass with zero failures. Keep the raw native event stream and session ID private. Record sanitized counts, command results, and a decision trail in the fork. No adapter or persistent default changes are planned.
+
+Status. The native in-flight command check is planned. The existing checkpoint-based fallback remains available.
